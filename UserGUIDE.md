@@ -8,12 +8,6 @@ Install **LibAddonMenu-2.0 (revision 40 or later)** and place the `ZeraUI` folde
 
 Outside combat, preview a skill bar with `/zera preview`; run it again to return to live values. In Edit Mode select a widget, drag it or enter coordinates, then **Save** or **Cancel**. Greyed-out options depend on a parent switch. Buff/debuff switches linked to ESO Combat settings follow the game in both directions.
 
-## Quick workflows
-
-- **Corner timers:** Skill bar → Timers & text → Corner timer. Change X, Y or font size to see both sample values beside the slider. Positive X moves right; positive Y moves down.
-- **Powerful Assault:** `/zera pa` opens a sample icon. Drag a value, or click two values in succession to swap them. Click a selected value again to cancel. **Auto** fits its font to the position; the preview switch compares PA active and inactive.
-- **Custom timers:** `/zera track` opens Skill Tracking. Choose a bar and skill, record an effect with the finder, then assign its ID to the center or either lower corner. Test the rule and save it. A skill can have up to three entries; automatically managed skills can reserve a position.
-
 ## Contents
 
 - [01  GENERAL](#section-01)
