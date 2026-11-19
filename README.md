@@ -237,7 +237,7 @@ Choose between **stacked**, **native** and **pyramid** resource bar layouts. The
 
 | Credit | Contribution |
 | --- | --- |
-| **[Hyperioxes](https://hyperioxes.com)** | The visual language of the modules is inspired by his UI work, used with permission. Builds and combat guides are published on his site. |
+| **[Hyperioxes](https://hyperioxes.com)** | Special thanks to **Hyperioxes** for kindly allowing me to take inspiration from his UI designs. His work has been a great source of inspiration while developing Zera UI. He also creates amazing builds and guides, which you can find on his website. |
 | **@SkullElf** | The **Find the Effect ID** workflow was inspired by the **DebuffTracker** addon. |
 | **AI tools** | Assistance with code and visual assets; every feature is reviewed and tested by hand. |
 | **The ESO community** | Requests, feedback and testing that shaped the modules. |
