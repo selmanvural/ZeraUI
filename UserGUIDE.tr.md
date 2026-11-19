@@ -8,12 +8,6 @@
 
 Savaş dışında `/zera preview` ile örnek çubukları göster; tekrar yazarak canlı değerlere dön. Düzenleme modunda bileşeni seç, sürükle veya koordinat gir; ardından **Kaydet** ya da **İptal** seç. Gri ayarlar bir üst anahtara bağlıdır. ESO Savaş ayarlarına bağlı buff/debuff seçenekleri oyunla iki yönlü eşitlenir.
 
-## Sık kullanılan işlemler
-
-- **Köşe sayaçları:** Yetenek çubuğu → Süreler ve yazılar → Köşe sayacı. X, Y veya yazı boyutunu değiştirirken kaydırıcının yanında iki örnek değer görünür. Pozitif X sağa, pozitif Y aşağı taşır.
-- **Powerful Assault:** `/zera pa` örnek ikonu açar. Bir değeri sürükle veya iki değere art arda tıklayarak yerlerini değiştir. Seçili değere tekrar tıklarsan seçim iptal olur. **Auto** yazıyı konumuna sığdırır; önizleme düğmesi PA aktif ve pasif görünümleri arasında geçiş yapar.
-- **Özel süreler:** `/zera track` ile Skill Tracking’i aç. Çubuk ve yeteneği seç, etki bulucuyla kayda al ve bulduğun kimliği merkeze ya da alt köşelerden birine ata. Kuralı dene ve kaydet. Bir yetenekte üç kayıt olabilir; otomatik takip edilen bazı yeteneklerde konum ayrılmıştır.
-
 ## İçindekiler
 
 - [01  GENEL](#section-01)
