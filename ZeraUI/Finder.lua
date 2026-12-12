@@ -3,8 +3,9 @@
 -- per effect and target type, and linked to the skill you cast just before
 -- it. Casting the same skill a few times shows which effects really belong
 -- to it ("seen after 3 of 3 casts").
-ZeraUIFinder={}
-local F=ZeraUIFinder
+local ZeraUI = ZeraUI
+local F={}
+ZeraUI.Finder=F
 F.__index=F
 local NS="ZeraUIFinder"
 local LIMIT=150
@@ -23,7 +24,7 @@ function F.New()
     return setmetatable({results={},byKey={},casts={},castOrder={},active=false,ignored=0,listeners={}},F)
 end
 function F:OnChange(fn) self.listeners[#self.listeners+1]=fn end
-function F:Notify() for _,fn in ipairs(self.listeners) do pcall(fn) end end
+function F:Notify() for _,fn in ipairs(self.listeners) do if type(fn)=="function" then fn() end end end
 function F:Clear()
     self.results={}; self.byKey={}; self.casts={}; self.castOrder={}; self.ignored=0; self.lastCast=nil
     self.status=nil; self:Notify()
@@ -47,10 +48,8 @@ function F:Start()
     local function record(...) self:Record(...) end
     EVENT_MANAGER:RegisterForEvent(NS,EVENT_EFFECT_CHANGED,record)
     EVENT_MANAGER:AddFilterForEvent(NS,EVENT_EFFECT_CHANGED,REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE,COMBAT_UNIT_TYPE_PLAYER)
-    if COMBAT_UNIT_TYPE_PLAYER_PET then
-        EVENT_MANAGER:RegisterForEvent(NS.."Pet",EVENT_EFFECT_CHANGED,record)
-        EVENT_MANAGER:AddFilterForEvent(NS.."Pet",EVENT_EFFECT_CHANGED,REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE,COMBAT_UNIT_TYPE_PLAYER_PET)
-    end
+    EVENT_MANAGER:RegisterForEvent(NS.."Pet",EVENT_EFFECT_CHANGED,record)
+    EVENT_MANAGER:AddFilterForEvent(NS.."Pet",EVENT_EFFECT_CHANGED,REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE,COMBAT_UNIT_TYPE_PLAYER_PET)
     EVENT_MANAGER:RegisterForUpdate(NS,500,function()
         if GetFrameTimeMilliseconds()>=self.deadline then self:Stop("finished") else self:Notify() end
     end)
@@ -103,13 +102,13 @@ function F:Add(id,name,icon,tag,debuff,seconds,unitName,mine,live)
 end
 function F:Record(_,change,_,name,unitTag,beginTime,endTime,_,icon,buffType,effectType,_,_,unitName,_,id,source)
     if not self.active then return end
+    if source~=COMBAT_UNIT_TYPE_PLAYER and (not COMBAT_UNIT_TYPE_PLAYER_PET or source~=COMBAT_UNIT_TYPE_PLAYER_PET) then return end
     if change~=EFFECT_RESULT_GAINED and change~=EFFECT_RESULT_UPDATED then return end
     if type(id)~="number" or id<=0 then return end
     local seconds=0
     if type(beginTime)=="number" and type(endTime)=="number" and endTime>beginTime then seconds=endTime-beginTime end
     local debuff=BUFF_EFFECT_TYPE_DEBUFF~=nil and (effectType==BUFF_EFFECT_TYPE_DEBUFF or buffType==BUFF_EFFECT_TYPE_DEBUFF)
     self:Add(id,name,icon,unitTag,debuff,seconds,unitName,true,true)
-    self.dirty=true
 end
 -- What is on you or your target right now; works without recording.
 function F:Snapshot(tag)

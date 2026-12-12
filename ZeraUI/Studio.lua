@@ -1,25 +1,38 @@
 -- Skill tracking window. Flat panels in the Zera palette: pick a skill, see
 -- in plain words what its timers show, optionally set your own, and find
 -- effect IDs by casting. Built on first open; nothing runs in normal play.
-function ZeraUIAttachStudio(A,UI)
+local ZeraUI = ZeraUI
+local translate=ZeraUI.Translate
+function ZeraUI.AttachStudio(A)
     local WM=WINDOW_MANAGER
-    local T=ZeraUITracker
+    local T=ZeraUI.Tracker
     local PRIMARY=HOTBAR_CATEGORY_PRIMARY or 0
     local BACKUP=HOTBAR_CATEGORY_BACKUP or 1
+    local WEREWOLF=HOTBAR_CATEGORY_WEREWOLF
     -- One compact screen: the sections themselves replace the old step cards.
     local W,H=1100,770
     local ROWS=6
     local ROW_H=34
     -- Palette (pale cream; text is dark ink)
-    local CREAM={.906,.875,.800,1}; local CARD={.941,.914,.855,1}; local FIELD={.886,.847,.761,1}
-    local INK={.086,.086,.086,1}; local INK_SOFT={.33,.32,.30,1}
-    local YELLOW={.953,.800,.310,1}; local TEAL={.373,.776,.682,1}; local CORAL={.871,.353,.447,1}; local BLUE={.365,.604,.827,1}
-    local LINKED={.835,.953,.910,1}; local WARN_FILL={.980,.878,.855,1}
+    local CREAM={.906,.875,.800,1}
+    local CARD={.941,.914,.855,1}
+    local FIELD={.886,.847,.761,1}
+    local INK={.086,.086,.086,1}
+    local INK_SOFT={.33,.32,.30,1}
+    local YELLOW={.953,.800,.310,1}
+    local TEAL={.373,.776,.682,1}
+    local CORAL={.871,.353,.447,1}
+    local BLUE={.365,.604,.827,1}
+    local LINKED={.835,.953,.910,1}
+    local WARN_FILL={.980,.878,.855,1}
     -- Semantic text colors used by the logic below
-    local TEXT=INK; local MUTED=INK_SOFT; local GREEN={.067,.525,.369,1}; local CYAN={.13,.40,.66,1}; local AMBER={.70,.36,.04,1}
-    local GOLD=YELLOW
+    local TEXT=INK
+    local MUTED=INK_SOFT
+    local GREEN={.067,.525,.369,1}
+    local CYAN={.13,.40,.66,1}
+    local AMBER={.70,.36,.04,1}
     local TIP_GOLD={.95,.78,.36,1}
-    local function tr(text) return A.settings and A.settings.menuLanguage=="tr" and ZeraUITranslate and ZeraUITranslate(text) or text end
+    local function tr(text) return A.settings and A.settings.menuLanguage=="tr" and translate(text) or text end
     local function fmt(text,...) return string.format(tr(text),...) end
     -- Rajdhani ships with Zera UI (Fonts.xml); ESO's bold font if it is missing.
     local RAJ_SEMI,RAJ_BOLD="ZeraUI/fonts/Rajdhani-SemiBold-OL.slug","ZeraUI/fonts/Rajdhani-Bold-OL.slug"
@@ -34,7 +47,7 @@ function ZeraUIAttachStudio(A,UI)
     local SCOPES={self="On you",group="Group",enemy="Enemy",other="Other"}
     local POLICIES={nil,"first","last"}
     local POLICY_NAMES={first="Soonest to expire",last="Latest to expire",target="Follow my target"}
-    local S={cat=PRIMARY,num=1,rows={},ruleRows={},scroll=0,ruleScroll=0,view="finder",step=1,bars={},bar={}}
+    local S={cat=PRIMARY,num=1,rows={},ruleRows={},scroll=0,ruleScroll=0,view="finder",step=1,bars={},barLabels={}}
     A.studio=S
 
     ------------------------------------------------------------------
@@ -141,11 +154,7 @@ function ZeraUIAttachStudio(A,UI)
     -- Text input on ESO's own edit template, inside a sunken ink-edged field.
     local function input(parent,x,y,w,chars)
         local bg=fill(parent,x,y,w,30,FIELD,INK,2,2)
-        local box
-        if WM.CreateControlFromVirtual then
-            local ok,created=pcall(WM.CreateControlFromVirtual,WM,nil,bg,"ZO_DefaultEditForBackdrop")
-            if ok then box=created end
-        end
+        local box=WM:CreateControlFromVirtual(nil,bg,"ZO_DefaultEditForBackdrop")
         if not box then
             box=WM:CreateControl(nil,bg,CT_EDITBOX)
             box:SetAnchor(TOPLEFT,bg,TOPLEFT,7,5); box:SetAnchor(BOTTOMRIGHT,bg,BOTTOMRIGHT,-7,-5)
@@ -179,6 +188,33 @@ function ZeraUIAttachStudio(A,UI)
     -- Data helpers
     ------------------------------------------------------------------
     local function slotIndex(num) return num<=5 and num+2 or 8 end
+    local function barName(cat)
+        if WEREWOLF~=nil and cat==WEREWOLF then return "Werewolf" end
+        return cat==PRIMARY and "Front" or "Back"
+    end
+    local function syncStudioBars()
+        local active=GetActiveHotbarCategory and GetActiveHotbarCategory() or A.active
+        local wolf=WEREWOLF~=nil and active==WEREWOLF
+        if wolf==S.werewolf then return false end
+        if wolf then
+            S.normalCat,S.normalNum=S.cat,S.num
+            S.cat,S.num=WEREWOLF,S.wolfNum or 1
+        elseif S.werewolf then
+            S.wolfNum=S.num
+            S.cat,S.num=S.normalCat or PRIMARY,S.normalNum or 1
+        end
+        S.werewolf=wolf
+        for row,label in ipairs(S.barLabels) do
+            label:SetHidden(wolf and row==2)
+            label:SetText(tr(barName(row==1 and (wolf and WEREWOLF or PRIMARY) or BACKUP)))
+        end
+        for _,b in ipairs(S.bars) do
+            b.cat=b.row==1 and (wolf and WEREWOLF or PRIMARY) or BACKUP
+            b.hidden=wolf and b.row==2
+            b.frame:SetHidden(b.hidden); b.shadow:SetHidden(b.hidden)
+        end
+        return true
+    end
     local function selected() return T.IdentifySlot(slotIndex(S.num),S.cat) end
     local function slotState()
         local row=A.categories and (A.categories[1]==S.cat and 1 or A.categories[2]==S.cat and 2) or nil
@@ -234,14 +270,13 @@ function ZeraUIAttachStudio(A,UI)
         return tr("The game's own skill timer"),tr("Nothing to set up unless the timer is wrong.")
     end
     local LOCKS={
-        pa="The Powerful Assault tracker is on for this skill (05 Tracking > Powerful Assault), so its timers are drawn by PA and can't be changed here.",
-        nw="Nothing Wasted is shown on this Siphon (05 Tracking > Class mechanics), so its timers can't be changed here.",
-        arcanist="The Arcanist mastery timer is shown on this skill (05 Tracking > Class mechanics), so its timers can't be changed here.",
-        vampire="The Strike from the Shadows timer is shown on this skill (05 Tracking > Class mechanics), so its timers can't be changed here.",
-        landslide="Landslide is shown on this Whip (05 Tracking > Class mechanics), so its timers can't be changed here.",
+        nw="Nothing Wasted is shown on this Siphon (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.",
+        arcanist="The Arcanist mastery timer is shown on this skill (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.",
+        vampire="The Strike from the Shadows timer is shown on this skill (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.",
+        landslide="Landslide is shown on this Whip (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.",
     }
     local MIDDLE_REASON={
-        whip="The middle timer can't be used for this skill: it always shows the Whip's own charges / Off Balance.",
+        whip="The middle timer can't be used for this skill: it always shows Off Balance / its immunity and the Power Lash charges.",
         exhausting="The middle timer can't be used for this skill: it shows the channel while you cast it.",
     }
     local function currentRules(key,id)
@@ -283,7 +318,7 @@ function ZeraUIAttachStudio(A,UI)
     local function paintPromote() for i=2,3 do paintRow(i) end end
     local function paintBar()
         for _,b in ipairs(S.bars) do
-            local on=b.cat==S.cat and b.num==S.num
+            local on=not b.hidden and b.cat==S.cat and b.num==S.num
             b.frame:SetEdgeTexture("",1,1,on and 3 or 2)
             b.frame:SetEdgeColor(rgba(on and CORAL or INK))
             if b.under then b.under:SetHidden(not on) end
@@ -298,7 +333,7 @@ function ZeraUIAttachStudio(A,UI)
         S.icon:SetTexture(icon~="" and icon or "/esoui/art/icons/icon_missing.dds")
         S.icon:SetHidden(not id)
         S.name:SetText(id and (name~="" and zo_strformat and zo_strformat("<<1>>",name) or name) or tr("Empty slot"))
-        S.info:SetText(id and fmt("%s %s  ·  Ability ID %d",tr(S.cat==PRIMARY and "Front" or "Back"),tostring(S.num),id) or "")
+        S.info:SetText(id and fmt("%s %s  ·  Ability ID %d",tr(barName(S.cat)),tostring(S.num),id) or "")
         local head,body=describe(key,id)
         S.sourceHead:SetText(head); S.sourceBody:SetText(body)
         local list,custom=currentRules(key,id)
@@ -334,11 +369,12 @@ function ZeraUIAttachStudio(A,UI)
         end
         S.customTag:SetCenterColor(rgba(custom and TEAL or FIELD))
         local middle=bound and A:MiddleBlocked(state) or nil
+        S.middleReason=middle
         S.middleBlock:SetHidden(not middle)
         S.middleText:SetText(middle and tr(MIDDLE_REASON[middle]) or "")
         local lock=bound and A:TrackingLock(state) or nil
         S.lock:SetHidden(not lock)
-        S.lockText:SetText(lock and (tr(LOCKS[lock]).."\n"..tr("Turn that option off to set your own timers. If you set some and turn it back on, they are removed and the feature wins.")) or "")
+        S.lockText:SetText(lock and (tr(LOCKS[lock]).."\n"..tr("Turn that option off to use your own timers. Saved timers are preserved while the feature takes priority.")) or "")
         local proc=key and A.tracker.procRules[key]
         S.proc:SetText(type(proc)=="number" and tostring(proc) or "")
         S.procAuto:SetAccent(proc==nil and TEAL or nil)
@@ -349,24 +385,27 @@ function ZeraUIAttachStudio(A,UI)
         S.external:SetLabel(tr(p and p.external and "ON: also from other players" or "OFF: only your own"))
         -- Header chip: the selected skill is always in view.
         S.chipIcon:SetTexture(icon~="" and icon or "/esoui/art/icons/icon_missing.dds")
-        S.chipText:SetText(id and string.format("%s · %s %d",(name~="" and zo_strformat and zo_strformat("<<1>>",name) or name),tr(S.cat==PRIMARY and "Front" or "Back"),S.num) or tr("Empty slot"))
+        S.chipText:SetText(id and string.format("%s · %s %d",(name~="" and zo_strformat and zo_strformat("<<1>>",name) or name),tr(barName(S.cat)),S.num) or tr("Empty slot"))
         paintBar()
         S.scroll=0
         A:RefreshStudioResults()
-        A:StudioPaintSteps()
     end
     function A:StudioSelect(cat,num) S.cat,S.num=cat,math.max(1,math.min(5,num or 1)); S.focus=nil; message(""); loadSkill() end
     local function refreshBar()
+        local changed=syncStudioBars()
         for _,b in ipairs(S.bars) do
-            local icon=GetSlotTexture and GetSlotTexture(slotIndex(b.num),b.cat) or ""
-            local id=GetSlotBoundId and GetSlotBoundId(slotIndex(b.num),b.cat) or 0
-            b.icon:SetTexture(icon~="" and icon or "/esoui/art/actionbar/abilityframe64_up.dds")
-            b.icon:SetAlpha(id and id>0 and 1 or .25)
-            if b.nameLabel then
-                local name=id and id>0 and GetSlotName and GetSlotName(slotIndex(b.num),b.cat) or ""
-                b.nameLabel:SetText(name~="" and (zo_strformat and zo_strformat("<<1>>",name) or name) or tr("Empty slot"))
+            if not b.hidden then
+                local icon=GetSlotTexture and GetSlotTexture(slotIndex(b.num),b.cat) or ""
+                local id=GetSlotBoundId and GetSlotBoundId(slotIndex(b.num),b.cat) or 0
+                b.icon:SetTexture(icon~="" and icon or "/esoui/art/actionbar/abilityframe64_up.dds")
+                b.icon:SetAlpha(id and id>0 and 1 or .25)
+                if b.nameLabel then
+                    local name=id and id>0 and GetSlotName and GetSlotName(slotIndex(b.num),b.cat) or ""
+                    b.nameLabel:SetText(name~="" and (zo_strformat and zo_strformat("<<1>>",name) or name) or tr("Empty slot"))
+                end
             end
         end
+        return changed
     end
 
     ------------------------------------------------------------------
@@ -424,7 +463,6 @@ function ZeraUIAttachStudio(A,UI)
     function A:RefreshStudioRules()
         if not S.window or S.window:IsHidden() then return end
         local keys=savedKeys()
-        S.ruleKeys=keys
         S.ruleScroll=math.max(0,math.min(S.ruleScroll,math.max(0,#keys-ROWS)))
         for i=1,ROWS do
             local key=keys[i+S.ruleScroll]; local row=S.ruleRows[i]
@@ -449,7 +487,8 @@ function ZeraUIAttachStudio(A,UI)
         A.tracker:ClearRule(key)
         if A.settings.procRules then A.settings.procRules[key]=nil end
         if A.settings.trackingPolicies then A.settings.trackingPolicies[key]=nil end
-        A:ApplySettings(); A:RefreshSlots()
+        A:ApplySettings()
+        if CALLBACK_MANAGER and A.settingsPanel then CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel",A.settingsPanel) end
         if key==S.key then loadSkill() end
         A:RefreshStudioRules()
         message(tr("Rule removed; built-in tracking is back for that skill."))
@@ -460,7 +499,7 @@ function ZeraUIAttachStudio(A,UI)
         S.rulesView:SetHidden(view~="rules")
         S.finderTab:SetAccent(view=="finder" and YELLOW or nil)
         S.ruleTab:SetAccent(view=="rules" and YELLOW or nil)
-        if view=="rules" then A:RefreshStudioRules() else A:RefreshStudioResults() end
+        if view~="rules" then A:RefreshStudioResults() end
         A:RefreshStudioRules()
     end
 
@@ -503,7 +542,6 @@ function ZeraUIAttachStudio(A,UI)
         S.empty:SetHidden(#list>0)
         S.scrollInfo:SetText(#list>ROWS and string.format("%d–%d / %d",S.scroll+1,math.min(#list,S.scroll+ROWS),#list) or "")
         if S.finderBar then S.finderBar:Update(S.scroll,#list) end
-        self:StudioPaintSteps()
     end
 
     local function assign(r,target)
@@ -512,7 +550,7 @@ function ZeraUIAttachStudio(A,UI)
             S.proc:SetText(tostring(r.id)); A:StudioShowStep(3)
             message(fmt("%s copied to Proc glow. Press Save.",r.name)); return
         end
-        if target==1 and not S.middleBlock:IsHidden() then message(tr(MIDDLE_REASON.whip),AMBER); return end
+        if target==1 and not S.middleBlock:IsHidden() then message(tr(MIDDLE_REASON[S.middleReason] or MIDDLE_REASON.whip),AMBER); return end
         local row=S.timerRows[target]
         row.effect:SetText(tostring(r.id)); row.seconds:SetText(""); row.fixed=false
         paintRow(target)
@@ -542,6 +580,11 @@ function ZeraUIAttachStudio(A,UI)
                 return nil,fmt("%s: the effect ID must be a whole number.",tr(POSITIONS[i]))
             end
             if blocked then
+                -- A locked middle is not editable here, but a rule saved for
+                -- it earlier must survive a corner edit or an unchanged Save.
+                -- It is carried as kept (and never played by Test).
+                local saved=S.loaded and S.loaded[1] and S.loaded[1].rule
+                if saved then list[i]={keep=saved,blocked=true} end
             elseif keep then
                 list[i]={keep=S.loaded[i].rule}
             elseif row.fixed then
@@ -574,10 +617,12 @@ function ZeraUIAttachStudio(A,UI)
         local ok,result=A.tracker:SetRules(key,list)
         if not ok then message(tr(result),AMBER); return end
         A:RefreshSlots(); loadSkill(); A:RefreshStudioRules()
+        if CALLBACK_MANAGER and A.settingsPanel then CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel",A.settingsPanel) end
         message(n>0 and fmt("Saved %d timer(s).",n) or tr("Your timers removed; built-in tracking is back."))
     end
     -- Test: play the rows as typed on the HUD for a few seconds, without saving.
     local function test()
+        if A.preview then message(tr("Turn off HUD preview to test on your bar."),AMBER); return end
         local key,id=selected()
         if not key or key~=S.key then message(tr("No skill in this slot."),AMBER); return end
         local list,problem=collectRows(id)
@@ -586,7 +631,7 @@ function ZeraUIAttachStudio(A,UI)
         local any=false
         for i=1,3 do
             local r=list[i]
-            if r then
+            if r and not r.blocked then
                 -- An untouched row is {keep=rule}: read the saved rule itself.
                 local rule=r.keep or r
                 local secs=tonumber(rule.duration) or 0
@@ -594,7 +639,7 @@ function ZeraUIAttachStudio(A,UI)
                 if rule.castDurationAPI and GetAbilityDuration then ms=tonumber(GetAbilityDuration(id,nil,"player"))
                 elseif rule.mode=="cast" then ms=secs*1000
                 else
-                    ms=GetAbilityDuration and rule.effect and tonumber(GetAbilityDuration(rule.effect)) or 0
+                    ms=GetAbilityDuration and rule.effect and tonumber(GetAbilityDuration(rule.effect,nil,"player")) or 0
                     if (not ms or ms<1000) and secs>0 then ms=secs*1000 end
                 end
                 if not ms or ms<1000 or ms>3600000 then ms=({6000,10000,14000})[i] end
@@ -618,13 +663,13 @@ function ZeraUIAttachStudio(A,UI)
             local probe=WM:CreateControl(nil,GuiRoot,CT_LABEL)
             probe:SetFont("$(BOLD_FONT)|20")
             local base=probe.GetFont and probe:GetFont()
-            local ok=pcall(probe.SetFont,probe,RAJ_SEMI.."|20")
+            probe:SetFont(RAJ_SEMI.."|20")
             local measured=false
-            if ok and probe.GetStringWidth then
-                local okw,width=pcall(probe.GetStringWidth,probe,"0123456789")
-                measured=okw and type(width)=="number" and width>0
+            if probe.GetStringWidth then
+                local width=probe:GetStringWidth("0123456789")
+                measured=type(width)=="number" and width>0
             end
-            useRajdhani=ok and measured and not (base and probe.GetFont and probe:GetFont()==base) or false
+            useRajdhani=measured and not (base and probe.GetFont and probe:GetFont()==base) or false
             probe:SetHidden(true)
         end
     end
@@ -636,6 +681,7 @@ function ZeraUIAttachStudio(A,UI)
         local w=WM:CreateTopLevelWindow("ZeraUISkillTracking")
         S.window=w
         w:SetDimensions(W,H); w:SetAnchor(CENTER,GuiRoot,CENTER,0,0)
+        w:SetScale(A:HUDCanvasScale())
         w:SetDrawTier(DT_HIGH); w:SetMouseEnabled(true); w:SetMovable(true); w:SetClampedToScreen(true)
         fill(w,7,7,W,H,INK,INK,1,0)
         S.frame=fill(w,0,0,W,H,CREAM,INK,3,1)
@@ -662,29 +708,28 @@ function ZeraUIAttachStudio(A,UI)
         S.sections={}
 
         -- A selectable action-bar slot.
-        local function slotButton(parent,cat,num,x,y,size)
+        local function slotButton(parent,row,cat,num,x,y,size)
             local sh=fill(parent,x+2,y+2,size,size,INK,INK,1,2)
             local frame=fill(parent,x,y,size,size,CARD,INK,2,3)
             local icon=WM:CreateControl(nil,frame,CT_TEXTURE)
             icon:SetDimensions(size-6,size-6); icon:SetAnchor(CENTER,frame,CENTER,0,0); onTop(icon)
             local hit=WM:CreateControl(nil,frame,CT_BUTTON)
             hit:SetAnchorFill(frame); hit:SetMouseEnabled(true); hit:SetDrawLevel(12)
-            local entry={cat=cat,num=num,frame=frame,icon=icon,shadow=sh}
-            hit:SetHandler("OnMouseEnter",function() if not (cat==S.cat and num==S.num) then frame:SetEdgeTexture("",1,1,3) end end)
+            local entry={row=row,cat=cat,num=num,frame=frame,icon=icon,shadow=sh}
+            hit:SetHandler("OnMouseEnter",function() if not (entry.cat==S.cat and num==S.num) then frame:SetEdgeTexture("",1,1,3) end end)
             hit:SetHandler("OnMouseExit",function() paintBar() end)
             hit:SetHandler("OnMouseUp",function(_,mouse,inside)
                 if inside and (not MOUSE_BUTTON_INDEX_LEFT or mouse==MOUSE_BUTTON_INDEX_LEFT) then
                     if PlaySound and SOUNDS and SOUNDS.DEFAULT_CLICK then PlaySound(SOUNDS.DEFAULT_CLICK) end
-                    A:StudioSelect(cat,num)
+                    A:StudioSelect(entry.cat,num)
                 else paintBar() end
             end)
             hoverTip(hit,function()
-                local name=GetSlotName and GetSlotName(slotIndex(num),cat) or ""
+                local name=GetSlotName and GetSlotName(slotIndex(num),entry.cat) or ""
                 if name=="" then return nil end
-                return zo_strformat and zo_strformat("<<1>>",name) or name,tr(cat==PRIMARY and "Front" or "Back").." "..num
+                return zo_strformat and zo_strformat("<<1>>",name) or name,tr(barName(entry.cat)).." "..num
             end)
             S.bars[#S.bars+1]=entry
-            S.bar[cat]=S.bar[cat] or {}; S.bar[cat][num]=entry
             return entry
         end
         local refreshTip=function() return tr("Refresh"),tr("Reads your bars again, e.g. after you changed a skill while this window was open.") end
@@ -777,6 +822,7 @@ function ZeraUIAttachStudio(A,UI)
         button(c3,tr("Back to default"),136,318,170,32,function()
             if not S.key then return end
             A.tracker:ClearRule(S.key); A:RefreshSlots(); loadSkill(); A:RefreshStudioRules()
+            if CALLBACK_MANAGER and A.settingsPanel then CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel",A.settingsPanel) end
             message(tr("Built-in tracking restored for this skill."))
         end)
         local testButton=button(c3,tr("Test"),318,318,88,32,test,BLUE)
@@ -799,8 +845,8 @@ function ZeraUIAttachStudio(A,UI)
         S.sections[1]=cm
         for r,cat in ipairs({PRIMARY,BACKUP}) do
             local y=46+(r-1)*42
-            label(cm,tr(r==1 and "Front" or "Back"),16,y+6,48,13,INK,nil,nil,true)
-            for num=1,5 do slotButton(cm,cat,num,64+(num-1)*42,y,34) end
+            S.barLabels[r]=label(cm,tr(barName(cat)),16,y+6,72,13,INK,nil,nil,true)
+            for num=1,5 do slotButton(cm,r,cat,num,90+(num-1)*42,y,34) end
         end
         label(cm,tr("Ultimates keep their built-in tracking."),16,132,RW-150,11,INK_SOFT,nil,28)
         local r3=button(cm,tr("Refresh"),RW-124,130,100,28,doRefresh,nil,true)
@@ -865,7 +911,9 @@ function ZeraUIAttachStudio(A,UI)
                 local _,mouseY=GetUIMousePosition()
                 local top=rail:GetTop()
                 if not mouseY or not top then return end
-                local ratio=travel>0 and math.max(0,math.min(1,(mouseY-top-thumbHeight/2)/travel)) or 0
+                local scale=S.window and S.window.GetScale and S.window:GetScale() or 1
+                if type(scale)~="number" or scale<=0 then scale=1 end
+                local ratio=travel>0 and math.max(0,math.min(1,((mouseY-top)/scale-thumbHeight/2)/travel)) or 0
                 setScroll(math.floor(ratio*maxScroll+.5)); refreshList()
             end
             local hit=WM:CreateControl(nil,rail,CT_BUTTON)
@@ -873,17 +921,17 @@ function ZeraUIAttachStudio(A,UI)
             hit:SetHandler("OnMouseUp",function(_,mouse,inside)
                 if inside~=false and (not MOUSE_BUTTON_INDEX_LEFT or mouse==MOUSE_BUTTON_INDEX_LEFT) then moveFromMouse() end
             end)
+            local function stopDrag()
+                if bar.dragging then bar.dragging=false; bar:SetHandler("OnUpdate",nil) end
+            end
+            bar.StopDrag=stopDrag
+            bar:SetHandler("OnHide",stopDrag)
             thumb:SetHandler("OnMouseDown",function(_,mouse)
                 if MOUSE_BUTTON_INDEX_LEFT and mouse~=MOUSE_BUTTON_INDEX_LEFT then return end
                 bar.dragging=true
-                bar:SetHandler("OnUpdate",function()
-                    if IsMouseButtonDown and not IsMouseButtonDown(MOUSE_BUTTON_INDEX_LEFT) then
-                        bar.dragging=false; bar:SetHandler("OnUpdate",nil); return
-                    end
-                    moveFromMouse()
-                end)
+                bar:SetHandler("OnUpdate",moveFromMouse)
             end)
-            thumb:SetHandler("OnMouseUp",function() bar.dragging=false; bar:SetHandler("OnUpdate",nil) end)
+            thumb:SetHandler("OnMouseUp",stopDrag)
             button(bar,"^",0,0,18,18,function() setScroll(getScroll()-1); refreshList() end,nil,true)
             button(bar,"v",0,height-18,18,18,function() setScroll(getScroll()+1); refreshList() end,nil,true)
             function bar:Update(offset,total)
@@ -968,12 +1016,13 @@ function ZeraUIAttachStudio(A,UI)
         rv:SetHidden(true)
 
         A.finder:OnChange(function() A:RefreshStudioResults() end)
-        w:SetHandler("OnHide",function() if ClearTooltip and InformationTooltip then ClearTooltip(InformationTooltip) end end)
+        w:SetHandler("OnHide",function()
+            if S.finderBar and S.finderBar.StopDrag then S.finderBar:StopDrag() end
+            if S.rulesBar and S.rulesBar.StopDrag then S.rulesBar:StopDrag() end
+            if ClearTooltip and InformationTooltip then ClearTooltip(InformationTooltip) end
+        end)
         w:SetHidden(true)
     end
-    -- Kept for older callers: options are always visible in step 3 now.
-    function A:StudioLayoutMore() end
-    function A:StudioPaintSteps() end
     -- Filling a row from the finder briefly highlights the relevant section.
     function A:StudioShowStep(n)
         n=math.max(1,math.min(4,n or 1))
@@ -981,24 +1030,23 @@ function ZeraUIAttachStudio(A,UI)
         local part=S.sections and S.sections[n]
         if part then
             part:SetEdgeColor(rgba(YELLOW)); part:SetEdgeTexture("",1,1,4)
-            S.flashGen=(S.flashGen or 0)+1
-            local gen=S.flashGen
-            local function restore() if S.flashGen==gen then part:SetEdgeColor(rgba(INK)); part:SetEdgeTexture("",1,1,2) end end
+            part.flashGen=(part.flashGen or 0)+1
+            local gen=part.flashGen
+            local function restore() if part.flashGen==gen then part:SetEdgeColor(rgba(INK)); part:SetEdgeTexture("",1,1,2) end end
             if type(zo_callLater)=="function" then zo_callLater(restore,900) else restore() end
         end
-        self:StudioPaintSteps()
     end
 
     function A:OpenStudio(cat,num)
         if self.editing or (self.IsNativeHudEditorOpen and self:IsNativeHudEditorOpen()) then d("Zera UI: "..tr("finish HUD editing first.")); return end
-        if self.ClosePAEditor then self:ClosePAEditor() end
         self:BuildStudio()
-        if cat then S.cat=cat end
+        refreshBar()
+        if cat and ((S.werewolf and cat==WEREWOLF) or (not S.werewolf and (cat==PRIMARY or cat==BACKUP))) then S.cat=cat end
         if num then S.num=math.max(1,math.min(5,num)) end
         S.window:SetHidden(false)
         A.RaiseWindow(S.window)
-        refreshBar(); loadSkill(); showView(S.view or "finder")
-        S.focus=nil; self:StudioPaintSteps()
+        loadSkill(); showView(S.view or "finder")
+        S.focus=nil
         -- Entering UI mode can show the HUD again; raise the window after it.
         if type(zo_callLater)=="function" then zo_callLater(function() if S.window and not S.window:IsHidden() then self:EnterEditorInput(); A.RaiseWindow(S.window) end end,50)
         else self:EnterEditorInput(); A.RaiseWindow(S.window) end
@@ -1012,13 +1060,13 @@ function ZeraUIAttachStudio(A,UI)
     function A:StudioVisible() return S.window~=nil and not S.window:IsHidden() end
     -- After a slot refresh: icons always; the skill panel only if the selected
     -- slot now holds a different skill (never wipes what is being typed).
-    function A:StudioRefresh()
+    function A:StudioRefresh(force)
         if not S.window or S.window:IsHidden() or self.studioRefreshing then return end
         self.studioRefreshing=true
-        refreshBar()
+        local changed=refreshBar()
         local key=selected()
-        if key~=S.key then loadSkill() end
-        if S.view=="rules" then self:RefreshStudioRules() end
+        if force or changed or key~=S.key then loadSkill() end
+        if force or S.view=="rules" then self:RefreshStudioRules() end
         self.studioRefreshing=nil
     end
     -- Test playback for one slot: left, duration for a position (or nil).

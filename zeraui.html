@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Zera UI — a free combat HUD for The Elder Scrolls Online, v1.2.16."><meta name="theme-color" content="#f0e8d2"><title>Overview · Zera UI</title><style>@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+:root{--ink:#15151a;--paper:#f0e8d2;--sand:#e5dac0;--yellow:#f5c641;--blue:#4488cb;--green:#82c7a7;--darkgreen:#10694f;--line:3px solid var(--ink);--shadow:5px 5px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--sand);color:var(--ink);font-family:Rajdhani,Arial,sans-serif;font-size:19px;line-height:1.5;font-weight:600}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px dashed var(--darkgreen);outline-offset:4px}button{font:inherit;cursor:pointer}h1,h2,h3,h4,strong,b{font-weight:700}h1,h2,h3,h4{line-height:1.06;margin:0}h1{font-size:clamp(38px,7vw,72px);letter-spacing:-1px}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:25px}p{margin:12px 0}img{display:block;max-width:100%;height:auto}header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:var(--line)}.nav{max-width:1320px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:700;font-size:30px;text-decoration:none;letter-spacing:1px;white-space:nowrap;line-height:1}.brand span{background:var(--yellow);border:2px solid var(--ink);padding:0 5px;box-shadow:3px 3px 0 var(--ink)}.navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}.navlinks a,.btn,.lang a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:2px solid var(--ink);padding:7px 14px;font-size:17px;font-weight:700;text-decoration:none;background:var(--paper);box-shadow:3px 3px 0 var(--ink);line-height:1.08}.navlinks a[aria-current=page]{background:var(--blue)}.navlinks a:hover,.btn:hover,.lang a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.navlinks a:active,.btn:active,.lang a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.navlinks a.download,.btn.primary{background:var(--yellow)}.lang{display:flex;gap:3px;border:0}.lang a{padding:7px 9px;min-width:38px}.lang a[aria-current=true]{background:var(--darkgreen);color:var(--paper)}
+.wrap{max-width:1320px;margin:auto;padding:32px 28px 56px}.hero{border:var(--line);background:var(--paper);box-shadow:var(--shadow)}.hero img{width:100%}.hero-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;align-items:center;padding:20px 24px;border-top:var(--line)}.hero-actions .btn{min-height:52px;padding:11px 20px;font-size:20px}.dl-cluster{display:inline-flex;align-items:stretch;gap:10px;flex-wrap:nowrap}.dl-btn{gap:9px;white-space:nowrap}.dl-ico{flex-shrink:0}.dl-stat{display:inline-flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:6px 15px;border:2px solid var(--ink);background:var(--sand);box-shadow:3px 3px 0 var(--ink);line-height:1;white-space:nowrap}.dl-stat-label{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--darkgreen)}.dl-stat-val{display:inline-flex;align-items:center;gap:7px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}.dl-dot{width:8px;height:8px;background:var(--darkgreen);border:1.5px solid var(--ink);display:inline-block;flex-shrink:0}.hero-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.tag{display:inline-block;background:var(--green);border:2px solid var(--ink);font-size:16px;font-weight:700;padding:4px 10px;line-height:1.15}.tag-dl{display:inline-flex;align-items:center;gap:6px;background:var(--sand);font-variant-numeric:tabular-nums}.hero-secondary .tag{margin-left:4px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px;margin-top:34px;align-items:start}.sidebar{border:var(--line);background:var(--paper);box-shadow:var(--shadow);position:sticky;top:105px;max-height:calc(100vh - 128px);overflow:auto}.sidebar-title{display:block;color:var(--paper);background:var(--ink);padding:10px 13px;font-size:20px;letter-spacing:.4px}.sidebar a{display:block;padding:8px 13px;font-weight:700;line-height:1.2;border-bottom:1px solid var(--ink);text-decoration:none}.sidebar a:last-child{border-bottom:0}.sidebar a:hover,.sidebar a:focus-visible{background:var(--yellow)}.doc{min-width:0;border:var(--line);box-shadow:var(--shadow);background:var(--paper);padding:24px 28px}.doc h1{font-size:clamp(32px,5vw,56px);padding:6px 0 15px}.doc h2{border-top:var(--line);border-bottom:var(--line);background:var(--yellow);margin:36px -28px 17px;padding:12px 28px;letter-spacing:.1px}.doc h2:first-child{margin-top:-24px;border-top:0}.doc h3{border-left:6px solid var(--blue);padding:3px 0 3px 11px;margin:26px 0 12px}.doc h4{margin:21px 0 7px;font-size:22px}.doc a:not(.btn){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;overflow-wrap:anywhere}.doc a:hover{color:var(--darkgreen)}.doc table{width:100%;border-collapse:collapse;margin:18px 0;border:2px solid var(--ink);font-size:18px}.doc th,.doc td{padding:10px 12px;border:1px solid var(--ink);vertical-align:top;overflow-wrap:anywhere}.doc th{background:var(--blue);font-weight:700;font-size:20px;text-align:left}.doc tbody tr:nth-child(even){background:#e4dac2}.doc td img{margin:auto;max-height:450px;width:auto;object-fit:contain}.doc p>img,.doc p>a>img{margin:18px auto;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);max-height:650px;object-fit:contain}.doc img{height:auto;max-width:100%}.doc sub{font-size:16px;vertical-align:baseline}.doc code{font-size:.88em;background:var(--sand);border:1px solid var(--ink);padding:1px 4px;overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;border:2px solid var(--ink);background:var(--sand);padding:14px;overflow:auto}.doc pre code{border:0;padding:0}.doc blockquote,.doc .note,.doc .tip,.doc .warning,.doc .important{margin:20px 0;padding:12px 16px;border:2px solid var(--ink);background:var(--green);box-shadow:3px 3px 0 var(--ink)}.doc .tip{background:var(--yellow)}.doc .title{font-weight:700;text-transform:uppercase}.doc .title p{margin:0}.doc ul,.doc ol{padding-left:26px}.doc li{padding-left:3px;margin:6px 0}.doc hr{border:none;border-top:2px solid var(--ink)}.table-wrap{overflow-x:auto;max-width:100%}.table-wrap table{min-width:400px}.table-wrap table:not(:has(th)){min-width:0}.guide-hero{padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}.guide-hero-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.guide-hero h1{font-size:clamp(32px,5vw,56px)}.guide-hero .btn{min-height:52px;padding:11px 20px;font-size:20px}.footer{border-top:var(--line);background:var(--ink);color:var(--paper);padding:24px;text-align:center;font-size:16px}.footer a{margin:0 8px}.release-banner{background:var(--yellow);padding:18px 24px;border:var(--line);box-shadow:var(--shadow);display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}.release-banner a{margin-left:auto}.release-banner h1{font-size:48px}.skip{position:absolute;top:-100px;left:20px;background:var(--yellow);padding:10px}.skip:focus{top:0;z-index:30}
+@media(max-width:1080px){.hero-actions{flex-direction:column;align-items:stretch;gap:14px}.hero-secondary{padding-top:14px;border-top:2px dashed rgba(21,21,26,.22)}.hero-secondary .tag{margin-left:auto}}
+@media(max-width:900px){.navlinks{margin-left:0}.nav{gap:12px}.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.sidebar a{display:inline-block;border-bottom:0;border-right:1px solid var(--ink)}.sidebar-title{display:block}.wrap{padding:22px 18px 40px}html{scroll-padding-top:145px}.doc{padding:22px 20px}.doc h2{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}.doc h2:first-child{margin-top:-22px}}
+@media(max-width:600px){.dl-cluster{width:100%}.dl-btn{flex:1;min-width:0;padding:10px 14px;font-size:18px}.dl-stat{padding:6px 12px}.dl-stat-val{font-size:20px}.hero-secondary .btn{flex:1 1 150px}.hero-secondary .tag{margin-left:0;width:100%;text-align:center}}
+@media(max-width:520px){.nav{padding:12px;gap:9px}.navlinks{gap:5px}.navlinks a,.lang a{padding:6px 8px;font-size:15px;min-height:36px;box-shadow:2px 2px 0 var(--ink)}.navlinks .download{display:none}.wrap{padding:16px 12px 36px}.hero-actions{padding:16px 14px}.doc{padding:17px 14px;font-size:18px}.doc h2{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.doc h2:first-child{margin-top:-17px}.doc th,.doc td{padding:8px}.guide-hero{padding:18px 14px}.release-banner h1{font-size:36px}.release-banner a{margin-left:0}.brand{font-size:27px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.navlinks a:hover,.lang a:hover{transform:none}}
+
+.landing{max-width:1100px;margin:auto;padding:48px 28px 72px;min-height:calc(100vh - 170px)}.landing-title{display:inline-block;margin-bottom:22px}.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}.project{display:block;border:var(--line);background:var(--paper);box-shadow:var(--shadow);text-decoration:none}.project:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}.project:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.project img{width:100%;border-bottom:var(--line)}.project-body{padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.project-body h2{font-size:34px;margin-right:auto}.project-meta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}.project-body p{margin:0;width:100%}
+@media(prefers-reduced-motion:reduce){.project:hover{transform:none}}</style><link rel="stylesheet" href="assets/style.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header><nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html">Selman <span>VURAL</span></a><div class="navlinks"><a href="zeraui.html" aria-current="page">Zera UI</a><a href="guide.html">User guide</a><a href="changelog.html">Changelog</a><a href="ZeraUI.zip" class="download" download>Download</a></div><div class="lang" aria-label="Language"><a href="zeraui.html" aria-current="true">EN</a><a href="zeraui-tr.html" aria-current="false">TR</a></div></nav></header>
+<main id="main" class="wrap"><section class="hero" aria-label="Zera UI"><img src="images/00-banner.png" alt="Zera UI — combat HUD for The Elder Scrolls Online"><div class="hero-actions"><div class="dl-cluster"><a class="btn primary dl-btn" href="ZeraUI.zip" download><svg class="dl-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg><span>Download ZeraUI v1.2.16</span></a><div class="dl-stat" aria-live="polite" title="Total downloads"><span class="dl-stat-label">Downloads</span><span class="dl-stat-val"><span class="dl-dot" aria-hidden="true"></span><span id="download-count">—</span></span></div></div><div class="hero-secondary"><a class="btn" href="guide.html">Read the guide</a><a class="btn" href="https://www.esoui.com/downloads/info7-LibAddonMenu-2.0.html" target="_blank" rel="noopener">LibAddonMenu-2.0</a><span class="tag">PC / MAC · KEYBOARD &amp; GAMEPAD · v1.2.16</span></div></div></section><div class="layout"><aside class="sidebar" aria-label="On this page"><span class="sidebar-title">ON THIS PAGE</span><a href="#what-is-zera-ui">What is Zera UI?</a><a href="#general-preview">General preview</a><a href="#interactive-hud-editor">Interactive HUD Editor</a><a href="#stack-tracking">Stack tracking</a><a href="#ulfsild-ready-state">Ulfsild ready state</a><a href="#class-and-passive-tracking">Class and passive tracking</a><a href="#group-buffs">Group buffs</a><a href="#toggle-and-vampire-tracking">Toggle and Vampire tracking</a><a href="#ultimate-and-overload">Ultimate and Overload</a><a href="#active-bar-arrow">Active bar arrow</a><a href="#off-balance-tracker">Off Balance tracker</a><a href="#flame-lash-and-power-lash">Flame Lash and Power Lash</a><a href="#powerful-assault">Powerful Assault</a><a href="#skill-tracking-and-effect-ids">Skill tracking and effect
+IDs</a><a href="#set-tracking">Set tracking</a><a href="#resource-bars">Resource bars</a><a href="#installation">Installation</a><a href="#documentation">Documentation</a><a href="#credits">Credits</a><a href="#support">Support</a><a href="#disclaimer">Disclaimer</a></aside><article class="doc"><h2 id="what-is-zera-ui">What is Zera UI?</h2>
+<p>Zera UI is a modular combat HUD for <strong>The Elder Scrolls
+Online</strong>, built around high-readability action bar timers, stack
+and passive telemetry, configurable buff/debuff grids, unified resource
+bars, and native set cooldown tracking.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Action Bar</strong></th>
+<th style="text-align: center;"><strong>Buff / Debuff
+Tracking</strong></th>
+<th style="text-align: center;"><strong>Sets &amp;
+Cooldowns</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Primary &amp; corner timers, stack badges,
+cast bar, custom rules, and ultimate charge.</td>
+<td style="text-align: center;">Group buff counters, class passives,
+toggles, whitelist/blacklist grids, and Off Balance.</td>
+<td style="text-align: center;">Ready loops, proc animations, bar-mismatch
+indicators, and native set suppression awareness.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#installation">Install</a>  ·  <a href="guide.html">User
+guide</a>  ·  <a href="changelog.html">Changelog</a>  ·  <a
+href="#support">Support</a></p>
+<div class="note">
+<div class="title">
+<p>Note</p>
+</div>
+<p><strong>Project status:</strong> Actively maintained for ESO API 101051.
+Bug reports and edge cases are welcome via Discord or <a
+href="mailto:selmanvural@outlook.com">email</a>.</p>
+</div>
+<h3 id="a-personal-project">About the project</h3>
+<p>Zera UI began as a personal combat HUD and grew into a public,
+community-maintained release. It is completely free with no monetization.
+AI tools assisted with development and visual assets.</p>
+<p>Visual direction was inspired by <strong>Hyperioxes</strong>' UI, with
+permission (<a href="https://hyperioxes.com">hyperioxes.com</a>).</p>
+<h2 id="general-preview">General preview</h2>
+<p align="center">
+  <img src="images/01-general-preview.gif" alt="Zera UI combat HUD in game" width="640">
+</p>
+
+<p>Live combat layout featuring the action bar, buff and debuff grids,
+set tracking, and custom resource bars.</p>
+<h2 id="interactive-hud-editor">Interactive HUD Editor</h2>
+<p>Layout and visual styling are handled directly on screen through the
+<strong>Interactive HUD Editor</strong>. Every active module can be
+positioned, resized, aligned to a snap grid, and styled in real time—including
+typography, outlines, spacing, bar modes, and color schemes—backed by
+transactional preview and rollback.</p>
+<p align="center">
+  <img src="images/25-edit-mode-overview.jpg" alt="Zera UI Interactive HUD Editor overview" width="100%">
+</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="33%">
+  <img src="images/26-edit-mode-panel.png" width="100%" alt="Edit Mode panel and HUD Elements list"><br>
+  <sub><b>Edit Mode panel</b> — coordinate readout, snap grid, and active HUD Elements index.</sub>
+</td>
+<td align="center" width="33%">
+  <img src="images/27-edit-inspector.png" width="100%" alt="Live widget Inspector panel"><br>
+  <sub><b>Live Inspector</b> — real-time sizing, typography, layout, and color controls.</sub>
+</td>
+<td align="center" width="33%">
+  <img src="images/28-edit-context-menu.png" width="100%" alt="Floating Nudge Bar and right-click context menu"><br>
+  <sub><b>Nudge Bar &amp; context menu</b> — pixel-precision alignment, centering, and scoped resets.</sub>
+</td>
+</tr>
+</table></div>
+<p>All visual edits remain synchronized with the streamlined 6-section
+Settings panel and apply without altering unrelated saved preferences.</p>
+<h2 id="stack-tracking">Stack tracking</h2>
+<p>Stack-driven abilities trigger a ready pulse at their configured
+threshold (such as 3 Crux or 3 Molten Whip stacks) while keeping the
+live count legible in the corner badge.</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="50%">
+  <img src="images/02-stack-pulse.gif" alt="Max-stack pulse on Molten Whip" width="100%"><br>
+  <sub><b>Max-stack pulse</b> — threshold readiness cue on the ability icon.</sub>
+</td>
+<td align="center" width="50%">
+  <img src="images/03-skill-stacks.png" alt="Skill stack counters" width="100%"><br>
+  <sub><b>Multi-counter overlay</b> — primary timer, stack badge, and secondary counter.</sub>
+</td>
+</tr>
+</table></div>
+
+<h2 id="ulfsild-ready-state">Ulfsild ready state</h2>
+<p>Ulfsild's Contingency displays a blue ready frame while primed and
+transitions to the active effect timer and progress fill once triggered.</p>
+<p align="center">
+  <img src="images/04-ulfsild-ready.gif" alt="Ulfsild ready proc" width="360">
+</p>
+
+<h2 id="class-and-passive-tracking">Class and passive tracking</h2>
+<p>Dedicated telemetry covers Class Mastery and build passives—including
+Arcanist Mastery (A/F), Nothing Wasted, Landslide / Inexorable Descent,
+Strike from the Shadows, and ultimate-generation passives—automatically
+reconciling across Subclassing swaps and skill respecs without requiring
+a UI reload.</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="50%">
+  <img src="images/05-arcanist-mastery.png" width="100%" alt="Arcanist mastery"><br>
+  <sub><b>Arcanist</b> — A/F mastery timers</sub>
+</td>
+<td align="center" width="50%">
+  <img src="images/06-nothing-wasted.png" width="100%" alt="Nothing Wasted"><br>
+  <sub><b>Necromancer</b> — Nothing Wasted</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+  <img src="images/07-landslide.png" width="100%" alt="Landslide stacks"><br>
+  <sub><b>Dragonknight</b> — Landslide stacks</sub>
+</td>
+<td align="center" width="50%">
+  <img src="images/08-strike-from-the-shadows-1s.png" width="100%" alt="Strike from the Shadows"><br>
+  <sub><b>Vampire</b> — Strike from the Shadows</sub>
+</td>
+</tr>
+</table></div>
+
+<h2 id="group-buffs">Group buffs</h2>
+<p>Shared group buffs such as Combat Prayer, Echoing Vigor, and Igneous
+Weapons pair the primary effect timer with a gold recipient counter.</p>
+<p align="center">
+  <img src="images/09-group-buffs.png" alt="Group buff recipients" width="720">
+</p>
+
+<h2 id="toggle-and-vampire-tracking">Toggle and Vampire tracking</h2>
+<p>Active toggles such as Banner Bearer and Blood Frenzy display a blue
+active aura, while timed Vampire passives maintain an independent
+countdown.</p>
+<p align="center">
+  <img src="images/10-strike-from-the-shadows.gif" alt="Strike from the Shadows toggle" width="360">
+</p>
+
+<h2 id="ultimate-and-overload">Ultimate and Overload</h2>
+<p>The ultimate module displays live charge, readiness glow, and per-bar
+cost indicators (<strong>green</strong> when castable,
+<strong>red</strong> when insufficient). Active Overload adds a blue
+lightning ring around the charge arc, with an optional <strong>Gapless
+bright core</strong> halo style.</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="50%">
+  <img src="images/11-overload-ultimate.gif" width="100%" alt="Overload active"><br>
+  <sub><b>Overload active</b> — blue lightning ring around the charge arc</sub>
+</td>
+<td align="center" width="50%">
+  <img src="images/12-ultimate.png" width="100%" alt="Ultimate cost"><br>
+  <sub><b>Ultimate cost</b> — 206 available; 175 ready (green), 250 short (red)</sub>
+</td>
+</tr>
+</table></div>
+
+<h2 id="active-bar-arrow">Active bar arrow</h2>
+<p>Four configurable indicator styles distinguish the active weapon bar:</p>
+<ul>
+<li><strong>Classic</strong> — compact default arrow.</li>
+<li><strong>Large</strong> — proportional arrow scaled with the action bar.</li>
+<li><strong>Left</strong> — gold accent strip and large indicator on the left edge.</li>
+<li><strong>Double</strong> — symmetric gold accent strips and indicators on both sides.</li>
+</ul>
+<p>Quickslot and Ultimate offsets automatically clear larger arrow styles
+only where overlap would occur, leaving custom positions untouched. Choose
+<strong>Active bar position</strong> (<em>Default (Front top)</em>,
+<em>Active bar on top</em> or <em>Active bar on bottom</em>) to keep your
+active bar fixed on either row on every swap, and optionally enable
+<strong>Hide idle skills on inactive bar</strong> so only inactive-bar skills
+with active timers, stacks, toggles, procs or warning animations stay visible.
+Werewolf and single-bar forms automatically center the skill row between
+Potion (<code>Q</code>) and Ultimate (<code>R</code>).</p>
+<h2 id="off-balance-tracker">Off Balance tracker</h2>
+<p>A dedicated target widget tracks the full Off Balance cycle across
+ready/proc window, active duration, and immunity phases with distinct
+color-coded rings.</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="33%">
+  <img src="images/13-offbalance-wait.png" width="100%" alt="Off Balance wait"><br>
+  <sub><b>Wait / proc</b></sub>
+</td>
+<td align="center" width="33%">
+  <img src="images/14-offbalance-active.png" width="100%" alt="Off Balance active"><br>
+  <sub><b>Active</b> — 2.8s</sub>
+</td>
+<td align="center" width="33%">
+  <img src="images/15-offbalance-immunity.png" width="100%" alt="Off Balance immunity"><br>
+  <sub><b>Immune</b> — 13s</sub>
+</td>
+</tr>
+</table></div>
+
+<h2 id="flame-lash-and-power-lash">Flame Lash and Power Lash</h2>
+<p>Flame Lash tracks the target's Off Balance state and your own Power Lash charges and cooldown:</p>
+<ul>
+<li><strong>Power Lash</strong> — shows up to 5 remaining charges, the countdown of the 20-second activation window, and the gold ready loop. Charges and remaining active time are read directly from the game, without counting skill uses.</li>
+<li><strong>Power Lash cooldown</strong> — if all charges are used early, the remaining time until Power Lash can be triggered again is shown in red, without the gold loop or stack counter. Switching targets does not reset this cooldown.</li>
+<li><strong>Off Balance</strong> — once the Power Lash cooldown ends, the target's remaining Off Balance duration is shown in green together with the gold ready loop while Flame Lash can trigger Power Lash, transitioning seamlessly into Power Lash on cast.</li>
+<li><strong>Immunity</strong> — the target's Off Balance immunity countdown is shown in red when the Power Lash cooldown ends.</li>
+</ul>
+
+<h2 id="powerful-assault">Powerful Assault</h2>
+<p>Tracks per-member buff ownership directly from game effect events,
+displaying the active recipient ratio (e.g., <strong>11/12</strong>) and
+earliest expiration timer on the set icon while preserving individual
+timers on Assault abilities.</p>
+
+<h2 id="skill-tracking-and-effect-ids">Skill tracking and effect
+IDs</h2>
+<p>Each slotted ability supports a primary timer and two independent corner
+timers with configurable effect IDs, durations, fallback rules, optional
+center promotion on expiry, flash overrides, and manual cast-triggered
+timers (<strong>Fake Effect</strong>).</p>
+<p>The integrated <strong>Effect Finder</strong> captures effects during
+casts for rapid rule assignment (workflow inspired by
+<strong>@SkullElf</strong>'s <strong>DebuffTracker</strong>).</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="68%">
+  <img src="images/19-skill-tracking-panel.png" width="100%" alt="Skill tracking panel"><br>
+  <sub><b>Skill Tracking Studio</b> — custom IDs, timer slots, fake effects, and effect finder</sub>
+</td>
+<td align="center" width="32%">
+  <img src="images/18-skill-secondary-timer.gif" width="100%" alt="Secondary timer"><br>
+  <sub><b>Secondary timer</b> — primary countdown paired with an independent corner timer</sub>
+</td>
+</tr>
+</table></div>
+
+<h2 id="set-tracking">Set tracking</h2>
+<p>Equipped combat sets display a gold readiness loop, active proc
+animation, and desaturated off-bar state. Perfected variants and No-Proc
+Cyrodiil suppression resolve natively via ESO API 101051, Jorvuld's
+Guidance automatically scales supported Major buff durations by +40%,
+and release sets (e.g., Turning Tide) account for normal, critical,
+blocked, and shielded hits.</p>
+<div class="table-wrap"><table>
+<tr>
+<td align="center" width="33%">
+  <img src="images/20-set-coral-proc.gif" height="210" alt="Set ready"><br>
+  <sub><b>Ready</b> — golden loop</sub>
+</td>
+<td align="center" width="33%">
+  <img src="images/21-set-combat-animation.gif" height="210" alt="Set proc animation"><br>
+  <sub><b>Proc</b> — combat animation</sub>
+</td>
+<td align="center" width="33%">
+  <img src="images/22-set-off-bar.png" height="210" alt="Set on wrong bar"><br>
+  <sub><b>Inactive bar</b> — desaturated</sub>
+</td>
+</tr>
+</table></div>
+
+<h2 id="resource-bars">Resource bars</h2>
+<p>Default, Custom, and Curved resource bars run on a unified
+<code>AttributeCore</code> engine supporting <strong>stacked</strong>,
+<strong>native</strong>, <strong>pyramid</strong>, and
+<strong>curved</strong> layouts, with clean native bar restoration and
+suppressed duplicate warning animations.</p>
+<p>The <strong>curved</strong> layout flanks the character with a left
+health arc and right stamina/magicka arcs, adding:</p>
+<ul>
+<li><strong>Regeneration tick bar</strong> — 2-second stamina tick indicator covering active regeneration (green), paused regeneration during block or sprint (red), and imminent-tick warning (yellow → orange).</li>
+<li><strong>Dodge fatigue</strong> — stack progression from yellow (1) to red (5) with an outer decay arc (switches to mount stamina while mounted).</li>
+<li><strong>Dodge threshold marker</strong> — projects post-dodge stamina and highlights red when a dodge cannot be afforded.</li>
+</ul>
+<p align="center">
+  <img src="images/23-custom-resource-bar.png" alt="Custom resource bars in game" width="100%">
+</p>
+
+<p align="center">
+  <img src="images/24-resource-bars.png" alt="Stacked resource bars" width="640">
+</p>
+
+<h2 id="installation">Installation</h2>
+<div class="tip">
+<div class="title">
+<p>Requirements</p>
+</div>
+<p>The Elder Scrolls Online (PC / Mac — Keyboard &amp; PC-Gamepad) and
+<strong><a
+href="https://www.esoui.com/downloads/info7-LibAddonMenu-2.0.html">LibAddonMenu-2.0</a></strong>
+(r43+).</p>
+</div>
+<ol type="1">
+<li><a href="ZeraUI.zip">Download ZeraUI v1.2.16</a> and extract into
+<code>Documents/Elder Scrolls Online/live/AddOns/</code> so the manifest
+sits at <code>AddOns/ZeraUI/ZeraUI.txt</code>.</li>
+<li>Enable <strong>Zera UI</strong> and
+<strong>LibAddonMenu-2.0</strong> in Add-Ons.</li>
+<li>Access configuration in game via <code>/zeraset</code> or
+<strong>Settings → Addons → Zera UI</strong>.</li>
+</ol>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><strong><a href="guide.html">English user guide</a></strong> — complete reference for settings, modules, and slash commands.</li>
+<li><strong><a href="guide-tr.html">Türkçe kullanım rehberi</a></strong> — tüm ayarlar, modüller ve sohbet komutları.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Credit</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><a
+href="https://hyperioxes.com">Hyperioxes</a></strong></td>
+<td>UI design inspiration, used with permission.</td>
+</tr>
+<tr class="even">
+<td><strong>@SkullElf</strong></td>
+<td>The <strong>Find the Effect ID</strong> workflow was inspired by the
+<strong>DebuffTracker</strong> addon.</td>
+</tr>
+<tr class="odd">
+<td><strong>AI tools</strong></td>
+<td>Assistance with code and visual assets.</td>
+</tr>
+<tr class="even">
+<td><strong>Friends</strong></td>
+<td>Feedback and feature suggestions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="support">Support</h2>
+<p>For bug reports, include your Zera UI version, ESO version, a
+screenshot, and reproduction steps.</p>
+<ul>
+<li><strong>Discord:</strong> <code>Zerakthion</code></li>
+<li><strong>Email:</strong> <a
+href="mailto:selmanvural@outlook.com"><span>selmanvural@outlook.com</span></a></li>
+</ul>
+<h2 id="disclaimer">Disclaimer</h2>
+<p align="center"><sub>Zera UI is a free, fan-made addon. It is not affiliated with or endorsed by ZeniMax Online Studios. The Elder Scrolls Online and related assets are trademarks of ZeniMax Media Inc. Game icons and textures remain the property of their respective owners.</sub></p>
+
+<p align="center"><sub><a href="#top">Back to top</a></sub></p>
+</article></div></main>
+<footer class="footer">ZERA UI · v1.2.16 · Free & voluntary · Zerakthion <a href="mailto:selmanvural@outlook.com">Contact</a><a href="#top">Back to top</a></footer><script src="assets/downloads.js" defer></script></body></html>

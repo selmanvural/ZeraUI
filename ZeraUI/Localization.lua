@@ -1,11 +1,14 @@
 -- Menu localization only; identifiers, saved values and combat code stay stable.
+local ZeraUI = ZeraUI
 local TR={}
 local function add(lines)
     for en,tr in lines:gmatch("([^\n\t]+)\t([^\n]+)") do TR[en]=tr end
 end
 add([=[
 Z'en: count method	Z'en: sayma yöntemi
-Cooldowns counts every player-owned damage-type effect on the selected target, including short or untimed effects. ExoY requires a duration over one second and an active Z'en mark. Neither method guarantees every counted effect is a true DoT.	Cooldowns, kısa veya süresiz olanlar dahil seçili hedefte sana ait hasar türündeki bütün efektleri sayar. ExoY bir saniyeden uzun süre ve aktif Z'en işareti gerektirir. İki yöntem de sayılan her efektin kesin olarak DoT olduğunu garanti etmez.
+All damage effects counts every player-owned damage-type effect on the selected target, including short or untimed effects. Longer than 1 s requires a duration over one second and an active Z'en mark. Neither method guarantees every counted effect is a true DoT.	Tüm hasar efektleri, kısa veya süresiz olanlar dahil seçili hedefte sana ait hasar türündeki bütün efektleri sayar. 1 sn'den uzun, bir saniyeden uzun süre ve aktif Z'en işareti gerektirir. İki yöntem de sayılan her efektin kesin olarak DoT olduğunu garanti etmez.
+All damage effects	Tüm hasar efektleri
+Longer than 1 s	1 sn'den uzun
 Lower-left timer font size	Sol alt sayaç yazı boyutu
 Lower-right timer font size	Sağ alt sayaç yazı boyutu
 Corner timer	Köşe sayacı
@@ -24,23 +27,19 @@ Top	Üst
 Left	Sol
 Top left	Sol üst
 Top right	Sağ üst
-Skill cast flash	Yetenek kullanma flaşı
+Inside bottom	İç alt
+Overload style	Overload stili
+Gapless bright core	Kesintisiz parlak çekirdek
 Show the gold flash when a skill is cast.	Yetenek kullanıldığında altın renkli flaş gösterir.
 Weapon bar transition animation	Silah çubuğu geçiş animasyonu
 Fade icon availability when changing weapon bars.	Silah çubuğu değişirken ikonların görünürlüğünü geçişli değiştirir.
 Other animations	Diğer animasyonlar
-Buffs & debuffs (ESO setting)	Buff ve debuff'lar (ESO ayarı)
-Same switch as ESO's Settings > Combat > Buffs & Debuffs. Disable hides every Zera effect grid, Off Balance included. Automatic and Always Show both keep them on.	ESO'nun Ayarlar > Savaş > Buff ve Debuff'lar ayarının aynısıdır. Kapalı seçilirse Off Balance dahil tüm Zera efekt ızgaraları gizlenir. Otomatik ve Her Zaman Göster ikisi de açık tutar.
 Disable	Kapalı
 Always show	Her zaman göster
 Don't show	Gösterme
 Long effects	Uzun efektler
-Show effects that last longer than one minute. Same switch as ESO's Settings > Combat > Long Effects.	Bir dakikadan uzun süren efektleri gösterir. ESO'nun Ayarlar > Savaş > Uzun Efektler ayarının aynısıdır.
-Attribute bars (ESO setting)	Attribute barları (ESO ayarı)
-Same switch as ESO's Settings > Combat > Attribute Bars. Don't Show hides the bars everywhere; with Automatic Zera keeps them visible like Always Show.	ESO'nun Ayarlar > Savaş > Attribute Barları ayarının aynısıdır. Gösterme seçilirse barlar her yerde gizlenir; Otomatik'te Zera onları Her Zaman Göster gibi görünür tutar.
-Linked to the matching switch in ESO's Settings > Combat > Buffs & Debuffs. Target Buffs has no ESO switch and only follows Disable.	ESO'nun Ayarlar > Savaş > Buff ve Debuff'lar bölümündeki karşılık gelen ayara bağlıdır. Hedef buff'larının ESO'da ayarı yoktur, sadece Kapalı seçeneğini izler.
-Include effects without a countdown. This can add many icons. Linked to ESO's Permanent Effects switch, so it applies to all four grids.	Sayacı olmayan efektleri de gösterir. Çok sayıda ikon ekleyebilir. ESO'nun Kalıcı Efektler ayarına bağlıdır, bu yüzden dört ızgaranın hepsine uygulanır.
-Exclude effects cast by other players. Off Balance still tracks all sources. Linked to ESO's Target Debuffs > From Others (reversed).	Diğer oyuncuların uyguladığı efektleri hariç tutar. Off Balance yine tüm kaynakları izler. ESO'nun Hedef Debuff'ları > Diğerlerinden ayarına (tersine) bağlıdır.
+Show effects that last longer than one minute.	Bir dakikadan uzun süren efektleri gösterir.
+Include effects without a countdown. This can add many icons.	Sayacı olmayan efektleri de gösterir. Çok sayıda ikon ekleyebilir.
 Golden loop when a set can proc	Set proclanabilir olunca golden loop
 In combat, shows the skill-bar golden loop while a set's internal cooldown is over and it can proc again. Sets without a cooldown, or with one under 3 seconds, never loop.	Combat'ta, setin iç bekleme süresi bitip tekrar proclanabilir olduğunda yetenek çubuğundaki golden loop'u gösterir. Bekleme süresi olmayan ya da 3 saniyenin altında olan setlerde loop yanmaz.
 Golden fade-out on set proc	Set proc olunca altın fade-out
@@ -49,8 +48,6 @@ Resource threshold glow	Resource eşiği parlaması
 Fills the resource label of Coral Riptide, Bahsei's Mania and Martial Knowledge towards the full bonus. At the threshold it gets a gold edge with a light running around it.	Coral Riptide, Bahsei's Mania ve Martial Knowledge'ın resource etiketini tam bonusa doğru doldurur. Eşiğe gelince etiket altın bir kenar alır ve çevresinde bir ışık döner.
 Use Rajdhani set style	Rajdhani set stilini uygula
 Use the bundled Rajdhani Bold for set indicators and make secondary text easier to read. Your other HUD fonts stay unchanged.	Set göstergelerinde paketle gelen Rajdhani Bold yazı tipini kullanır ve alt yazıyı okunabilir yapar. Diğer HUD yazı tipleri değişmez.
-Whip Off Balance warning animation	Whip Off Balance uyarı animasyonu
-Show the animated gold warning while a supported Whip detects Off Balance.	Desteklenen Whip Off Balance algıladığında hareketli altın uyarı gösterir.
 Used when Synergy disappearance is set to Fade or Flash + fade, not Instant.	Sinerjinin kaybolma şekli Solarak veya Flaş + solma seçiliyken kullanılır; Anında seçeneğinde kullanılmaz.
 Synergy use flash	Sinerji kullanım flaşı
 Flash after a confirmed synergy use when instant hide is disabled.	Anında gizleme kapalıyken doğrulanan sinerji kullanımından sonra flaş gösterir.
@@ -107,7 +104,6 @@ Enable Zera UI	Zera UI'ı etkinleştir
 Hide ESO's original action bar	ESO'nun orijinal yetenek çubuğunu gizle
 Toggle HUD preview	HUD önizlemesini aç/kapat
 Unlock HUD / Edit Mode	HUD kilidini aç / Düzenleme modu
-Edit PA layout	PA yerleşimini düzenle
 Compare fonts	Yazı tiplerini karşılaştır
 HUD scale	HUD ölçeği
 HUD positioning & edit mode	HUD konumu ve düzenleme modu
@@ -128,6 +124,22 @@ Inactive icon desaturation	Pasif ikonun renk doygunluğu kaybı
 Inactive icon opacity	Pasif ikonun opaklığı
 Smooth icon style changes	Yumuşak ikon geçişleri
 Show active bar arrow	Aktif çubuk okunu göster
+Active bar arrow style	Aktif çubuk oku stili
+Active bar position	Aktif çubuk konumu
+Default (Front top)	Varsayılan (Ön üstte)
+Active bar on top	Aktif çubuğu üstte göster
+Active bar on bottom	Aktif çubuğu altta göster
+Choose whether front/back rows stay fixed, or move the active weapon bar to the top or bottom row whenever you weapon swap.	Ön/arka çubuk satırlarının sabit kalmasını veya silah değiştirdiğinde aktif çubuğun her zaman üst ya da alt satıra taşınmasını seçer.
+Hide idle skills on inactive bar	Pasif çubukta aktif olmayan yetenekleri gizle
+On the inactive weapon bar, hide skill boxes that have no active timer, stack, toggle, proc, or warning animation.	Pasif silah çubuğunda aktif süresi, stack'i, toggle'ı, proc'u veya uyarı animasyonu olmayan yetenek kutucuklarını gizler.
+Classic	Klasik
+Large	Büyük
+Double	Çift
+Class cooldown font size	Sınıf bekleme süresi yazı boyutu
+Leave Now warning	"Leave Now" uyarısı
+Interact prompt [E]	Etkileşim bildirimi [E]
+Tutorial tip	Öğretici ipucu
+NPC Dialogue	NPC Diyalog Penceresi
 Show keybind labels	Tuş atamalarını göster
 Show Q, 1–5 and R labels without changing keybinds.	Tuş atamalarını değiştirmeden Q, 1–5 ve R etiketlerini göster.
 Show skill tooltips	Yetenek açıklamalarını göster
@@ -166,7 +178,6 @@ Font family & outline	Yazı tipi ve kontur
 Duration font size	Süre yazı boyutu
 Font family	Yazı tipi
 Duration outline	Süre yazısı konturu
-Compare ESO native fonts	ESO yazı tiplerini karşılaştır
 Text sizes, colors & warning thresholds	Yazı boyutları, renkler ve uyarılar
 Color timers orange/red near expiration	Süre bitiminde turuncu/kırmızı sayaç
 Stack font size	Stack yazı boyutu
@@ -190,6 +201,7 @@ Gold flash when an effect expires	Efekt bitince altın parlama
 Continuous gold border	Sürekli altın çerçeve
 Gold loop near expiration	Bitişe yakın dönen altın ışık
 Gold loop warning (seconds)	Altın ışık uyarısı (sn)
+Gold loop after expiration (seconds)	Bitiş sonrası altın ışık (sn)
 Gold loop at stack threshold	Stack eşiğinde dönen altın ışık
 Gold loop stack threshold	Altın ışık stack eşiği
 Gold loop revolution (ms)	Altın ışık tur süresi (ms)
@@ -313,12 +325,9 @@ Pearls / Esoteric: proc count	Pearls / Esoteric: proc sayısı
 Martial Knowledge: stamina percentage	Martial Knowledge: stamina yüzdesi
 ]=])
 add([=[
-Attribute bars (native ESO)	Kaynak çubukları (ESO orijinal)
-Attach native attribute bars	Orijinal kaynak çubuklarını bağla
-Custom attribute bars (Cast Classic)	Özel kaynak çubukları (Cast Classic)
 Layout	Yerleşim
 Reload UI	Arayüzü yeniden yükle
-Zera UI 1.0.0  ·  /zera  ·  /zeraset  ·  Settings marked with a warning icon apply after a UI reload.	Zera UI 1.0.0  ·  /zera  ·  /zeraset  ·  Uyarı ikonlu ayarlar arayüz yeniden yüklenince uygulanır.
+Zera UI 1.0.3  ·  /zera  ·  /zeraset  ·  Settings marked with a warning icon apply after a UI reload.	Zera UI 1.0.3  ·  /zera  ·  /zeraset  ·  Uyarı ikonlu ayarlar arayüz yeniden yüklenince uygulanır.
 Applies after the UI is reloaded. / Arayüz yeniden yüklendikten sonra uygulanır.	Applies after the UI is reloaded. / Arayüz yeniden yüklendikten sonra uygulanır.
 01  |  General	01  |  Genel
 02  |  Skill bar	02  |  Skill barı
@@ -331,7 +340,7 @@ Applies after the UI is reloaded. / Arayüz yeniden yüklendikten sonra uygulan�
 Icons, timers, counters and availability	İkonlar, süreler, sayaçlar ve kullanılabilirlik
 Press feedback, gold effects and glows	Basma efekti, altın efektler ve parlamalar
 Resource bars, ultimate, potion, cast bar and synergy	Kaynak barları, ultimate, iksir, cast barı ve sinerji
-Group buffs, Powerful Assault and class mechanics	Grup buff'ları, Powerful Assault ve class mekanikleri
+Group buffs and class mechanics	Grup buff'ları ve class mekanikleri
 Set cooldowns, appearance, filters and sounds	Set cooldown'ları, görünüm, filtreler ve sesler
 Four effect areas and the Off Balance tracker	Dört efekt alanı ve Off Balance takibi
 Per-skill overrides, custom tracking and diagnostics	Skill bazında ayarlar, özel takip ve tanılama araçları
@@ -358,7 +367,6 @@ Move attributes individually	Kaynak çubuklarını ayrı taşı
 Bar scale	Çubuk ölçeği
 Bar width	Çubuk genişliği
 Gap between bars	Çubuklar arası boşluk
-Hide native attribute glow	Orijinal kaynak parlamasını gizle
 Text size	Yazı boyutu
 Text vertical offset	Yazı dikey konumu
 Attribute font	Kaynak yazı tipi
@@ -425,33 +433,8 @@ Synergy opacity	Sinerji opaklığı
 Fade in (ms)	Belirme süresi (ms)
 Fade out (ms)	Kaybolma süresi (ms)
 Preview synergy appearance	Sinerji görünümünü önizle
-PA Tracker	PA takipçisi
-Enable PA tracker	PA takipçisini etkinleştir
-Open PA visual editor	PA görsel düzenleyicisini aç
-PA show timer	PA sayacını göster
-PA show recipient count	PA etkilenen oyuncu sayısını göster
-PA show group fraction	PA grup oranını göster
-PA metallic badges	PA metalik rozetleri
-PA fine tuning	PA ince ayarları
 Quick swaps	Hızlı konum değişimi
-Swap PA timer and count	PA sayaç ve sayı konumlarını değiştir
-Swap skill timer and PA timer	Yetenek ve PA sayaç konumlarını değiştir
-Swap skill timer and PA count	Yetenek sayacı ve PA sayı konumlarını değiştir
 Skill timer	Yetenek sayacı
-PA timer	PA sayacı
-PA recipients	PA etkilenen oyuncular
-PA skill timer X	PA yetenek sayacı X
-PA skill timer Y	PA yetenek sayacı Y
-PA skill timer font size	PA yetenek sayacı yazı boyutu
-PA timer X	PA sayacı X
-PA timer Y	PA sayacı Y
-PA timer font size	PA sayacı yazı boyutu
-PA timer color	PA sayaç rengi
-PA count X	PA sayısı X
-PA count Y	PA sayısı Y
-PA count font size	PA sayısı yazı boyutu
-PA count color	PA sayısı rengi
-Reset PA tracker settings	PA takipçisi ayarlarını sıfırla
 Advanced tracking engine	Gelişmiş takip sistemi
 Landslide / Inexorable Descent on Whip	Whip üzerinde Landslide / Inexorable Descent
 External heal application count	Dışarıdan gelen iyileştirme sayısı
@@ -500,6 +483,7 @@ Self Debuffs	Kendi debuff'ların
 Target Buffs	Hedef buff'ları
 Target Debuffs	Hedef debuff'ları
 Set Cooldowns	Set süreleri
+Player Interaction	Oyuncu etkileşimi
 Off Balance tracker	Off Balance takipçisi
 Enable Off Balance icon	Off Balance ikonunu etkinleştir
 Lock Off Balance position	Off Balance konumunu kilitle
@@ -522,12 +506,29 @@ Free	Serbest
 Horizontal	Yatay
 Vertical	Dikey
 Pyramid	Piramit
+Curved	Dikey kavis
+Curved layout	Dikey kavis düzeni
+Arc size	Yay boyutu
+Space between arcs	Yaylar arası mesafe
+Swap Magicka & Stamina (Magicka on top)	Magicka ve Stamina'yı yer değiştir (Magicka üstte)
+Curved arcs: places Magicka on the upper right arc and Stamina (with regeneration, dodge and mount markers) on the lower right arc.	Kavisli yaylar: Magicka'yı üst sağ yaya, Stamina'yı (yenilenme, dodge ve binek göstergeleriyle birlikte) alt sağ yaya alır.
+Arc percentage size	Yay yüzde boyutu
+Arc value size	Yay değer boyutu
+Shield opacity	Kalkan opaklığı
+Opacity of the shield over the health arc. Lower it to see your health under a shield.	Can yayının üstündeki kalkanın opaklığı. Kalkan varken canını görmek için düşür.
+Resource arcs	Kaynak yayları
+Size of the arcs and their text. Text is resized, not stretched.	Yayların ve yazılarının boyutu. Yazılar gerilmez, yeniden boyutlanır.
+Distance between the two arcs. Both move apart equally; also in Edit Mode.	İki yay arasındaki mesafe. İkisi eşit uzaklaşır; Edit Mode'dan da ayarlanır.
+Percentages next to the arcs. Arc size scales it too.	Yayların yanındaki yüzdeler. Yay boyutu bunu da ölçekler.
+Values next to the arcs, e.g. 38.5k. Arc size scales it too.	Yayların yanındaki değerler, örn. 38.5k. Yay boyutu bunu da ölçekler.
 Stacked	Üst üste
 Native	Orijinal
 HUD font	HUD yazı tipi
 HUD outline	HUD konturu
 thick-outline	Kalın kontur
+thick-outline-shadow	Kalın kontur + gölge
 outline	Kontur
+outline-shadow	Kontur + gölge
 thin-outline	İnce kontur
 normal	Normal
 shadow	Gölge
@@ -547,7 +548,6 @@ All effects	Tüm efektler
 2 - Cyan	2 - Camgöbeği
 3 - Gold	3 - Altın
 Right	Sağ
-Left	Sol
 Above	Üst
 Below	Alt
 Right to left	Sağdan sola
@@ -617,7 +617,6 @@ Gold loop before the passive decays, even on the inactive bar.	Pasif azalmadan �
 ESO fonts work without setup. Rajdhani Bold requires a converted .slug; run fonts/Install-Rajdhani.bat if desired.	ESO yazı tipleri kurulum gerektirmez. Rajdhani Bold dönüştürülmüş .slug gerektirir; istersen fonts/Install-Rajdhani.bat dosyasını çalıştır.
 Default font: Univers 67 (built into ESO).	Varsayılan yazı tipi: Univers 67 (ESO'ya dahildir).
 Thick-outline becomes a thinner outline on the small GCD title and countdown; all other styles apply unchanged.	Kalın kontur küçük GCD başlığında ve sayacında incelir; diğer stiller değişmez.
-Shows 19 native fonts and Rajdhani Bold at equal size. Missing Rajdhani falls back to Univers 67.	19 orijinal yazı tipini ve Rajdhani Bold'u eşit boyutta gösterir. Rajdhani yoksa Univers 67 kullanılır.
 Orange at 3 seconds or less, red at 1 second or less by default.	Varsayılan olarak 3 saniye veya altında turuncu, 1 saniye veya altında kırmızı.
 Flash once when a tracked skill timer reaches zero or is removed.	Takip edilen yetenek süresi sıfırlandığında veya kaldırıldığında bir kez parlar.
 A bright gold light travels clockwise around the skill border while its main timer is about to expire.	Ana sayaç bitmek üzereyken yetenek kenarında saat yönünde parlak altın ışık döner.
@@ -636,23 +635,18 @@ Saved by ability (including Scribing scripts), not by slot. Timers, stacks and c
 Show confirmed internal cooldowns below the action bar for active class skill lines. Only matching combat events are registered.	Aktif sınıf yetenek ağaçlarının doğrulanmış iç cooldown'larını çubuk altında göster. Yalnız eşleşen savaş olayları izlenir.
 Show the observed passive buff on Blood Frenzy and both morphs. The timer appears only while the buff is active.	Blood Frenzy ve iki morph'unda gözlenen pasif buff'ı göster. Sayaç yalnız buff aktifken görünür.
 Show observed Abyssal Emergence (A) and Fate Realigned (F) buff durations on the selected skill family. No timer is guessed when the buff is not observed.	Seçilen yetenekte gözlenen Abyssal Emergence (A) ve Fate Realigned (F) buff sürelerini göster. Buff gözlenmediğinde süre tahmin edilmez.
-Changes Vampire and Arcanist passive timers, Landslide and external-count text. PA, stacks, targets and secondary timers have separate size controls above. Larger badges can overlap nearby UI.	Vampire ve Arcanist pasif sayaçları, Landslide ve dış kaynak sayısı yazısını değiştirir. PA, stack, hedef ve ikinci sayaç boyutları yukarıda ayrıdır. Büyük rozetler yakındaki arayüzle çakışabilir.
+Changes Vampire and Arcanist passive timers, Landslide and external-count text. Stacks, targets and secondary timers have separate size controls above. Larger badges can overlap nearby UI.	Vampire ve Arcanist pasif sayaçları, Landslide ve dış kaynak sayısı yazısını değiştirir. Stack, hedef ve ikinci sayaç boyutları yukarıda ayrıdır. Büyük rozetler yakındaki arayüzle çakışabilir.
 Persistent glow while the selected player proc effect is active.	Seçilen oyuncu proc'u aktifken sürekli parlar.
 Automatically tracks complete gear sets on either weapon bar. Preview the widget while this menu is open.	İki silah çubuğundan birinde tamamlanan setleri otomatik takip eder. Menü açıkken önizleme yapılabilir.
 Unlock to drag the group with the chat cursor. Edit Mode always allows dragging.	Sohbet imleciyle grubu taşımak için kilidi aç. Düzenleme modunda her zaman taşınabilir.
 In gameplay: /zera sets preview for sample icons, /zera sets for supported equipped sets, /zera sets gear to diagnose piece counts and missing IDs. /zera sets probe learns Merciless Charge and Corpseburster IDs from real combat events during a 30-second test.	Oyunda: /zera sets preview ile örnek ikonlar, /zera sets ile desteklenen kuşanılmış setler, /zera sets gear ile parça sayıları ve eksik ID'ler. /zera sets probe, 30 saniyelik gerçek savaş testinde Merciless Charge ve Corpseburster ID'lerini öğrenir.
 0 = whole seconds; show tenths below this many seconds.	0 = tam saniyeler; belirlenen sürenin altında ondalık göster.
-Filters change which equipped set icons are displayed. Hidden sets retain their timers and can still provide bonuses such as Jorvuld. Normal and perfected variants share preferences.	Filtreler kuşanılmış set ikonlarının görünümünü değiştirir. Gizli setlerin sayaçları korunur ve Jorvuld gibi bonusları devam eder. Normal ve perfected sürümler ortak ayar kullanır.
+Filters change which equipped set icons are displayed. Normal and perfected variants share preferences.	Filtreler kuşanılan set ikonlarının hangilerinin gösterileceğini değiştirir. Normal ve perfected varyantlar aynı tercihleri paylaşır.
 0 = use global icon size. Values below 24 use 24 pixels.	0 = genel ikon boyutu. 24'ün altındaki değerler 24 piksel olarak kullanılır.
 Added to the global timer offset.	Genel sayaç konumuna eklenir.
 Uses the original ESO health, magicka and stamina bars. Native shields and resource effects remain intact. Zera UI releases the controls when ESO's HUD editor opens.	Orijinal ESO can, magicka ve stamina çubuklarını kullanır. Kalkan ve kaynak efektleri korunur. ESO HUD düzenleyicisi açıldığında Zera UI kontrolü bırakır.
-Uses the original ESO resource bars and shields. The glow setting below can hide resource effects; controls are released while ESO's HUD editor is open.	Orijinal ESO kaynak çubuklarını ve kalkanları kullanır. Aşağıdaki parlama ayarı kaynak efektlerini gizleyebilir; ESO HUD düzenleyicisi açıldığında kontroller bırakılır.
-Off: restore ESO's own layout, appearance and dynamic width.	Kapalı: ESO'nun orijinal yerleşimi, görünümü ve dinamik genişliği geri gelir.
-Off: original ESO textures in Pyramid and Native. On: Cast Classic skin, including Stacked.	Kapalı: Piramit ve Orijinal düzenlerinde ESO dokuları. Açık: Üst üste düzeni dahil Cast Classic görünümü.
-Stacked is available only with Cast Classic. Switching layouts resets their position.	Üst üste düzeni yalnız Cast Classic ile kullanılabilir. Düzen değişince konumlar sıfırlanır.
 Off: the resource bars form one group. On: drag each bar separately in Zera UI Edit Mode.	Kapalı: kaynak çubukları tek grup. Açık: Zera UI düzenleme modunda her çubuk ayrı taşınabilir.
 Removes white and stat-change glow even when switching layouts or skins. Shields are unchanged.	Düzen veya görünüm değişiminde de beyaz ve kaynak değişim parlamasını kaldırır. Kalkanlar değişmez.
-Hide native stat-change, regeneration and resource warning visuals while keeping the low-health warning and shield information.	Düşük can uyarısını ve kalkan bilgisini koruyarak kaynak değişimi, yenilenme ve kaynak uyarısı görsellerini gizler.
 Centers the value and percentage together, e.g. 19.7k 100%.	Değer ve yüzdeyi birlikte ortalar; ör. 19.7k 100%.
 Shows the remaining shield in blue beside health, e.g. 19.7k (8.4k) 100%.	Kalan kalkanı canın yanında mavi gösterir; ör. 19.7k (8.4k) 100%.
 Applies to health, magicka and stamina separately.	Can, magicka ve stamina için ayrı ayrı uygulanır.
@@ -665,17 +659,14 @@ Master switch for the cast, channel and GCD widget.	Cast, channel ve GCD bileşe
 Uses the current ability's channel time instead of the 1s global cooldown. Meditate shows elapsed time.	1 saniyelik global cooldown yerine mevcut yeteneğin channel süresini kullanır. Meditate geçen süreyi gösterir.
 Immediately hides a used or unavailable synergy, even if its old animation was running. Disable to use the legacy flash and fade-out.	Kullanılan veya kullanılamayan sinerjiyi eski animasyonu sürse bile anında gizler. Eski parlama ve kaybolma animasyonu için kapat.
 Only applies when instant hide is disabled.	Yalnız anında gizleme kapalıyken uygulanır.
-Powerful Assault tracks your own recipients across both bars. Each member expires independently; delayed second casts are supported.	Powerful Assault iki çubuktan da kendi etkilediğin oyuncuları takip eder. Her oyuncunun süresi bağımsızdır; gecikmeli ikinci kullanım desteklenir.
 Show 9/12 rather than 9.	9 yerine 9/12 göster.
-Use the PA visual editor to position the timer and recipient badges on the skill bar.	Yetenek çubuğundaki PA sayaç ve oyuncu rozetlerini görsel düzenleyiciyle konumlandır.
-Position settings apply only while PA is active. Font size 0 uses the normal large skill font in the center. The normal layout returns automatically when PA ends.	Konum ayarları yalnız PA aktifken uygulanır. 0 yazı boyutu merkezdeki normal büyük yetenek yazısını kullanır. PA bitince normal düzen geri gelir.
 L: shows the actual player buff stack independently of Seething Fury and Whip charges. Hidden when inactive.	L: Seething Fury ve Whip yükünden bağımsız gerçek oyuncu buff stack'ini gösterir. Aktif değilken gizlenir.
 E: counts distinct active effect slots from other players on yourself for supported Vigor and Regeneration morphs. It is not your recipient count or a guaranteed unique-caster count.	E: desteklenen Vigor ve Regeneration morph'ları için diğer oyunculardan aldığın farklı aktif efekt slotlarını sayar. Etkilediğin oyuncu sayısı veya kesin farklı uygulayıcı sayısı değildir.
 Individual effect policies override the skill-wide selection, and follow the exact effect ID, not its position.	Efekt bazlı kurallar yetenek genelindeki seçimi geçersiz kılar; konumu değil efekt ID'sini takip eder.
 Current target displays only observed effects on the reticle for non-shared, non-cast rules. Use on enemy debuffs, not self buffs or ground placements. Shared buff timers retain attributed expiry tracking.	Mevcut hedef, paylaşımlı olmayan ve cast temelli olmayan kurallarda yalnız nişangâhtaki gözlenen efektleri gösterir. Kendi buff'ların veya alan yetenekleri yerine düşman debuff'larında kullan. Paylaşılan buff sürelerinin kaynak takibi korunur.
 Opt in for exact mapped player buffs from other sources if no own effect is active. Shared stat buff/Knife rules are excluded; avoid custom IDs that refer to generic buffs.	Kendi efektin aktif değilse başka kaynaklardan gelen eşleştirilmiş oyuncu buff'larına izin ver. Ortak stat buff'ları ve Knife kuralları hariçtir; genel buff ID'lerinden kaçın.
 Track up to three effects per slotted skill. Main = center, 2 = cyan lower left, 3 = gold lower right. Traveling Knife (Warrior's Opportunity / Assassin's Misery) defaults to its Signature debuff, never its Affix buff. Other Scribing combinations can have independent custom rules. ~ = estimated timer.	Her slottaki yetenek için üç efekte kadar takip et. Ana = merkez, 2 = sol alt camgöbeği, 3 = sağ alt altın. Traveling Knife (Warrior's Opportunity / Assassin's Misery) varsayılan olarak Signature debuff'ını takip eder, Affix buff'ını değil. Diğer Scribing kombinasyonları bağımsız kurallar kullanabilir. ~ = tahmini süre.
-Choose which of the three independent effect timers to edit: Main (center), Cyan (lower left), Gold (lower right). Each uses its own effect ID and duration. PA may reposition the secondary timers to the upper corners.	Düzenlenecek üç bağımsız sayaçtan birini seç: Ana (merkez), camgöbeği (sol alt), altın (sağ alt). Her biri kendi efekt ID ve süresini kullanır. PA ikincil sayaçları üst köşelere taşıyabilir.
+Choose which of the three independent effect timers to edit: Main (center), Cyan (lower left), Gold (lower right). Each uses its own effect ID and duration.	Düzenlenecek üç bağımsız sayaçtan birini seç: Ana (merkez), camgöbeği (sol alt), altın (sağ alt). Her biri kendi efekt ID ve süresini kullanır.
 The debuff/buff ID to observe. This can differ from the cast ability ID.	İzlenecek debuff/buff ID'si. Kullanılan yeteneğin ID'sinden farklı olabilir.
 Used in Auto and Cast modes.	Otomatik ve Kullanım modlarında kullanılır.
 Auto = real effect or estimate. Effect = real only. Cast = estimate after successful skill use.	Otomatik = gerçek efekt veya tahmin. Gerçek efekt = yalnız gerçek. Kullanım = başarılı yetenek kullanımından sonra tahmin.
@@ -723,8 +714,6 @@ Proc effect ID must be a positive integer.	Proc efekt ID'si pozitif bir tam say�
 Effect recording is unavailable on this API.	Bu API'de efekt kaydı kullanılamıyor.
 Recording for 30 seconds. Close settings and use the skill on a dummy.	30 saniyelik kayıt başladı. Ayarları kapat ve dummy'de yeteneği kullan.
 Center	Merkezden iki yana
-Right to left	Sağdan sola
-Left to right	Soldan sağa
 ZERA UI — EDIT MODE	ZERA UI — DÜZENLEME MODU
 Move together	Birlikte taşı
 Move together: ON	Birlikte taşı: AÇIK
@@ -747,6 +736,7 @@ Close	Kapat
 Choose a skill	Bir skill seç
 Front	Ön
 Back	Arka
+Werewolf	Kurt adam
 Ult	Ult
 Tracked now by	Şu an takip eden
 Timers on this skill	Bu skilldeki süreler
@@ -779,10 +769,7 @@ Clear list	Listeyi temizle
 Only after this skill: %s	Sadece bu skillden sonra: %s
 ON	AÇIK
 OFF	KAPALI
-Left	Sol
-Right	Sağ
 Proc	Proc
-No skill in this slot.	Bu slotta skill yok.
 Your own timers: %d	Kendi süre kuralların: %d
 Built-in phases after the rune triggers: %s (center, then lower left)	Rün tetiklenince yerleşik fazlar: %s (önce orta, sonra sol alt)
 Built-in phases: %s (center, then lower left)	Yerleşik fazlar: %s (önce orta, sonra sol alt)
@@ -933,12 +920,11 @@ then %s	sonra %s
 When the middle one ends, the next one moves to the middle. No effect ID needed: the scripts on the skill decide.	Ortadaki bitince sıradaki ortaya geçer. Efekt ID'si gerekmez: skilldeki scriptler belirler.
 Heal over time	Zamanla iyileşme
 Built-in	Yerleşik
-The Powerful Assault tracker is on for this skill (05 Tracking > Powerful Assault), so its timers are drawn by PA and can't be changed here.	Bu skill için Powerful Assault takibi açık (05 Takip > Powerful Assault); süreleri PA çiziyor, burada değiştirilemez.
-Nothing Wasted is shown on this Siphon (05 Tracking > Class mechanics), so its timers can't be changed here.	Bu Siphon'da Nothing Wasted gösteriliyor (05 Takip > Class mekanikleri); süreleri burada değiştirilemez.
-The Arcanist mastery timer is shown on this skill (05 Tracking > Class mechanics), so its timers can't be changed here.	Bu skillde Arcanist mastery süresi gösteriliyor (05 Takip > Class mekanikleri); süreleri burada değiştirilemez.
-The Strike from the Shadows timer is shown on this skill (05 Tracking > Class mechanics), so its timers can't be changed here.	Bu skillde Strike from the Shadows süresi gösteriliyor (05 Takip > Class mekanikleri); süreleri burada değiştirilemez.
-Landslide is shown on this Whip (05 Tracking > Class mechanics), so its timers can't be changed here.	Bu Whip'te Landslide gösteriliyor (05 Takip > Class mekanikleri); süreleri burada değiştirilemez.
-Turn that option off to set your own timers. If you set some and turn it back on, they are removed and the feature wins.	Kendi sürelerini ayarlamak için o seçeneği kapat. Ayarlayıp seçeneği tekrar açarsan senin süreler silinir, o özellik öncelikli olur.
+Nothing Wasted is shown on this Siphon (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.	Bu Siphon'da Nothing Wasted gösteriliyor (04 Takip ve sınıf mekanikleri > Class mekanikleri); süreleri burada değiştirilemez.
+The Arcanist mastery timer is shown on this skill (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.	Bu skillde Arcanist mastery süresi gösteriliyor (04 Takip ve sınıf mekanikleri > Class mekanikleri); süreleri burada değiştirilemez.
+The Strike from the Shadows timer is shown on this skill (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.	Bu skillde Strike from the Shadows süresi gösteriliyor (04 Takip ve sınıf mekanikleri > Class mekanikleri); süreleri burada değiştirilemez.
+Landslide is shown on this Whip (04 Tracking & class mechanics > Class mechanics), so its timers can't be changed here.	Bu Whip'te Landslide gösteriliyor (04 Takip ve sınıf mekanikleri > Class mekanikleri); süreleri burada değiştirilemez.
+Turn that option off to use your own timers. Saved timers are preserved while the feature takes priority.	Kendi sürelerini kullanmak için o seçeneği kapat. Özellik öncelikliyken kayıtlı sürelerin korunur.
 LOCKED FOR THIS SKILL	BU SKİLL KİLİTLİ
 This skill is locked by another feature.	Bu skill başka bir özellik tarafından kilitli.
 Refresh	Yenile
@@ -956,20 +942,16 @@ Back to default	Varsayılana dön
 To middle	Ortaya geç
 Empty rows are ignored. A ticked corner timer moves to the middle when the middle one ends.	Boş satırlar yok sayılır. İşaretli köşedeki süre, ortadaki bitince ortaya geçer.
 When the middle one ends, the next one moves to the middle. No effect ID needed: both start when you cast.	Ortadaki bitince sıradaki ortaya geçer. Efekt ID'si gerekmez: ikisi de basınca başlar.
-PA on Vigor	Vigor'da PA
 Vigor, Echoing Vigor and Resolving Vigor. Skills with PA on can't get their own timers in the tracking window.	Vigor, Echoing Vigor ve Resolving Vigor. PA açık olan skillere takip penceresinden kendi süre verilemez.
-PA on Caltrops	Caltrops'ta PA
 Caltrops, Razor Caltrops and Anti-Cavalry Caltrops.	Caltrops, Razor Caltrops ve Anti-Cavalry Caltrops.
-PA on Magicka Detonation	Magicka Detonation'da PA
 Magicka, Inevitable and Proximity Detonation.	Magicka, Inevitable ve Proximity Detonation.
-PA on Trample	Trample'da PA
 The Trample scribing skill.	Trample scribing skilli.
 ]=])
 add([=[
 no effect ID needed	efekt ID'si gerekmez
 unknown ID	bilinmeyen ID
 Fake effect	Sahte efekt
-The middle timer can't be used for this skill: it always shows the Whip's own charges / Off Balance.	Orta süre bu skillde kullanılamaz: orada her zaman Whip'in kendi şarjları / Off Balance gösterilir.
+The middle timer can't be used for this skill: it always shows Off Balance / its immunity and the Power Lash charges.	Orta süre bu skillde kullanılamaz: orada her zaman Off Balance / bağışıklığı ve Power Lash şarjları gösterilir.
 The middle timer can't be used for this skill: it shows the channel while you cast it.	Orta süre bu skillde kullanılamaz: skilli kullanırken orada kanal süresi gösterilir.
 Ultimates keep their built-in tracking.	Ultimate'ler yerleşik takipte kalır.
 Test	Test
@@ -988,7 +970,6 @@ Every skill you changed, also skills no longer on your bars. Remove sets it back
 You have no saved rules.	Kayıtlı kuralın yok.
 %s: the effect ID must be a whole number.	%s: efekt ID'si tam sayı olmalı.
 Nothing changed.	Hiçbir şey değişmedi.
-Ultimates keep their built-in tracking.	Ultimate'ler yerleşik takipte kalır.
 The middle timer can't be used for this skill.	Orta süre bu skillde kullanılamaz.
 Remove	Sil
 ]=])
@@ -1004,6 +985,138 @@ optional step	isteğe bağlı
 Recording · %d s	Kayıt · %d sn
 %d effects found	%d efekt bulundu
 Record, then cast	Kayıt al, skilli kullan
+Attribute bars	Kaynak çubukları
+Default Attribute Bar	Varsayılan kaynak çubuğu
+Custom Attribute Bar	Özel kaynak çubuğu
+Default Attribute Bar: ESO's own bars, arranged by Zera UI. Custom Attribute Bar: Zera UI's own bars; ESO's bars are hidden and paused. ESO's HUD editor always gets ESO's bars back.	Varsayılan kaynak çubuğu: ESO'nun kendi çubukları, Zera UI yerleştirir. Özel kaynak çubuğu: Zera UI'ın kendi çubukları; ESO'nun çubukları gizlenir ve durdurulur. ESO'nun HUD düzenleyicisi açılınca ESO'nun çubukları her zaman geri gelir.
+Off: ESO handles its bars, Zera UI does not touch them.	Kapalı: çubukları ESO yönetir, Zera UI dokunmaz.
+Default: Pyramid or Native. Custom: Curved, Native, Stacked or Pyramid. Switching layouts resets their position.	Varsayılan: Piramit veya Orijinal. Özel: Dikey kavis, Orijinal, Üst üste veya Piramit. Düzen değişince konumlar sıfırlanır.
+Size & position	Boyut ve konum
+Text	Yazı
+Shield & warnings	Kalkan ve uyarılar
+Show trauma	Trauma'yı göster
+Custom bars: damage that must be healed before health rises again, as a purple mark on the health bar.	Özel çubuklar: can tekrar yükselmeden önce iyileştirilmesi gereken hasar; can çubuğunda mor bir işaret.
+Show no healing	İyileşme engelini göster
+Custom bars: a dark red tint on the health bar while you cannot be healed.	Özel çubuklar: iyileştirilemediğin sürece can çubuğunda koyu kırmızı bir renk.
+Update rate	Güncelleme hızı
+Every change	Her değişimde
+Max 20 per second	Saniyede en fazla 20
+Max 10 per second	Saniyede en fazla 10
+Custom bars: how often a changing value is redrawn. Every change is the most precise; a limit saves work in big fights. The final value is always shown.	Özel çubuklar: değişen bir değerin ne sıklıkla yeniden çizileceği. Her değişimde en hassasıdır; sınır büyük savaşlarda işi azaltır. Son değer her zaman gösterilir.
+Health text turns red at 25% or lower. On the Curved arcs all three resources do.	Can yazısı %25 veya altında kırmızı olur. Dikey kavislerde üç kaynak da kırmızı olur.
+]=])
+add([=[
+02  |  Action bar & animations	02  |  Yetenek çubuğu ve animasyonlar
+03  |  HUD widgets & performance	03  |  HUD bileşenleri ve performans
+04  |  Tracking & class mechanics	04  |  Takip ve sınıf mekanikleri
+05  |  Sets	05  |  Setler
+06  |  Buffs, debuffs & tools	06  |  Buff, debuff ve araçlar
+Availability rules, warning thresholds and animation behavior	Kullanılabilirlik kuralları, uyarı eşikleri ve animasyon davranışı
+Resource bar engine, update rate and widget activations	Kaynak çubuğu motoru, güncelleme hızı ve bileşen anahtarları
+Group buffs, target counts and class passives	Grup buff'ları, hedef sayıları ve sınıf pasifleri
+Set tracking, special mechanics, filters and sounds	Set takibi, özel mekanikler, filtreler ve sesler
+Effect filters, Off Balance, per-skill rules and Tracking Studio	Efekt filtreleri, Off Balance, yetenek kuralları ve Takip Stüdyosu
+Edit HUD (Interactive Editor)	HUD Düzenle (Etkileşimli Düzenleyici)
+Availability & timers	Kullanılabilirlik ve süreler
+Timer thresholds	Süre eşikleri
+Animations & glows	Animasyonlar ve parlamalar
+Shield, warnings & performance	Kalkan, uyarılar ve performans
+Ultimate, potion, cast & synergy	Ultimate, iksir, cast ve sinerji
+Cast / channel / GCD bar	Cast / kanal / GCD çubuğu
+Set tracking & special mechanics	Set takibi ve özel mekanikler
+Set filters, overrides & sounds	Set filtreleri, özel ayarlar ve sesler
+Buff & debuff tracking	Buff ve debuff takibi
+Per-area filters	Alan bazlı filtreler
+Enable selected effect area	Seçili efekt alanını aç
+Effect area permanent effects	Efekt alanı kalıcı efektler
+Effect area sort order	Efekt alanı sıralama düzeni
+Show Nothing Wasted timer	Nothing Wasted süresini göster
+Click a widget to edit  •  Right-click for options  •  Snap %d px	Düzenlemek için bir widget'a tıkla  •  Seçenekler için sağ tıkla  •  Izgara %d px
+Click any widget to customize its appearance. Right-click a widget for quick alignment and reset actions.	Görünümünü özelleştirmek için herhangi bir widget'a tıkla. Hızlı hizalama ve sıfırlama için widget'a sağ tıkla.
+HUD Overview	HUD Genel Bakış
+HUD Elements	HUD Elemanları
+Overview	Genel
+Elements	Elemanlar
+Right-click: options	Sağ tık: seçenekler
+Select an element  •  Snap %d px	Bir eleman seç  •  Izgara %d px
+Global HUD	Genel HUD
+Editor grid	Düzenleyici ızgarası
+Show alignment grid	Hizalama ızgarasını göster
+Snap	Izgara
+Grid: ON	Izgara: AÇIK
+Grid: OFF	Izgara: KAPALI
+Inspector	Denetçi
+Style	Stil
+Customize	Özelleştir
+Center horizontally (X = 0)	Yatay ortala (X = 0)
+Center vertically (Y = 0)	Dikey ortala (Y = 0)
+Snap to grid	Izgaraya hizala
+Switch layout	Düzeni değiştir
+Group attribute bars	Kaynak çubuklarını grupla
+Enable single row	Tek satırı aç
+Disable single row	Tek satırı kapat
+Reset	Sıfırla
+Reset position	Konumu sıfırla
+Reset position & appearance	Konum ve görünümü sıfırla
+Layout & style	Düzen ve stil
+Layout & typography	Düzen ve yazı tipi
+Typography	Yazı tipi
+Typography & shield	Yazı tipi ve kalkan
+Visuals	Görsel
+Visuals & colors	Görsel ve renkler
+Fill & glows	Dolgu ve parlamalar
+Corner timers	Köşe sayaçları
+Lock position	Konumu kilitle
+Icons per row	Satır başına ikon
+Horizontal growth	Yatay büyüme
+Single row	Tek satır
+Icon size (pixels)	İkon boyutu (piksel)
+Icon gap	İkon boşluğu
+Font outline	Yazı konturu
+Timer font scale	Sayaç yazı boyutu
+Stack font scale	Stack yazı boyutu
+Show stacks	Stack'leri göster
+Countdown fill	Geri sayım dolgusu
+Expiry flash	Bitiş parlaması
+Flash threshold (seconds)	Parlama eşiği (saniye)
+Highlight debuffs	Debuff'ları vurgula
+Fill color	Dolgu rengi
+Highlight & fill color	Vurgu ve dolgu rengi
+Native ESO prompt: drag, nudge, or use Reset Position. Appearance stays managed by ESO.	Orijinal ESO bildirimi: sürükle, kaydır veya Konumu Sıfırla'yı kullan. Görünümü ESO yönetir.
+Native ESO tip: drag, nudge, or use Reset Position. Appearance stays managed by ESO.	Orijinal ESO ipucu: sürükle, kaydır veya Konumu Sıfırla'yı kullan. Görünümü ESO yönetir.
+Native ESO dialogue window: drag, nudge, or use Reset Position. Appearance stays managed by ESO.	Orijinal ESO diyalog penceresi: sürükle, kaydır veya Konumu Sıfırla'yı kullan. Görünümü ESO yönetir.
+Native ESO warning: drag, nudge, or use Reset Position. Appearance stays managed by ESO.	Orijinal ESO uyarısı: sürükle, kaydır veya Konumu Sıfırla'yı kullan. Görünümü ESO yönetir.
+Default Attribute Bar: ESO's own bars, arranged by Zera UI. Custom Attribute Bar: Zera UI's own bars; ESO's bars are hidden and paused. Sizes, fonts and spacing are edited live in Interactive HUD Edit Mode.	Varsayılan kaynak çubuğu: ESO'nun kendi çubukları, Zera UI yerleştirir. Özel kaynak çubuğu: Zera UI'ın kendi çubukları; ESO'nun çubukları gizlenir ve durdurulur. Boyutlar, yazı tipleri ve boşluklar Etkileşimli HUD Düzenleyici'de canlı düzenlenir.
+Automatically tracks complete gear sets on either weapon bar. Customize icon layout, fonts and colors directly in Interactive HUD Edit Mode.	Her iki silah çubuğundaki tam zırh/silah setlerini otomatik takip eder. İkon düzeni, yazı tipleri ve renkler doğrudan Etkileşimli HUD Düzenleyici'de özelleştirilir.
+Four independent buff/debuff groups sharing one unit scan. Click any grid in Interactive HUD Edit Mode to style its icons, columns, growth, font and colors.	Tek birim taramasını paylaşan dört bağımsız buff/debuff grubu. İkon, sütun, büyüme, yazı tipi ve renklerini ayarlamak için Etkileşimli HUD Düzenleyici'de ilgili gruba tıkla.
+Select a group to edit its activation and filtering rules.	Aktivasyon ve filtreleme kurallarını düzenlemek için bir grup seç.
+Separate icon for the current hostile target: bright green = active, red = immunity, gold = ready. Actual immunity effects take priority. Size, font and colors are customized in Interactive HUD Edit Mode.	Mevcut düşman hedef için ayrı ikon: parlak yeşil = aktif, kırmızı = bağışıklık, altın = hazır. Gerçek bağışıklık efektleri önceliklidir. Boyut, yazı tipi ve renkler Etkileşimli HUD Düzenleyici'de özelleştirilir.
+Override glow animations or the gold stack warning for a specific skill. Saved by ability (including Scribing scripts), not by slot. Refreshes automatically when opened.	Belirli bir yetenek için parlama animasyonlarını veya altın stack uyarısını özelleştir. Slota değil yeteneğe (Scribing dahil) kaydedilir. Açıldığında otomatik yenilenir.
+Switches the Zera UI settings menu and Edit Mode between English and Turkish. Requires a UI reload.	Zera UI ayarlar menüsünü ve Düzenleme Modunu İngilizce ve Türkçe arasında değiştirir. Arayüz yenilemesi gerektirir.
+Open Interactive Edit Mode to drag, snap, resize and customize every widget's fonts, sizes and colors live with full Save/Cancel.	Her bileşenin konumunu, boyutunu, yazı tipini ve renklerini Kaydet/İptal güvencesiyle canlı düzenlemek için Etkileşimli Düzenleme Modunu açar.
+Show sample timers, stacks, buffs, sets and meters while configuring Zera UI.	Zera UI yapılandırılırken örnek süre, stack, buff, set ve göstergeleri gösterir.
+Global default HUD font. Widgets set to 'HUD font' inherit this choice.	Genel varsayılan HUD yazı tipi. 'HUD yazı tipi' seçili bileşenler bunu kullanır.
+Global default text outline. Widgets set to 'HUD outline' inherit this choice.	Genel varsayılan yazı konturu. 'HUD konturu' seçili bileşenler bunu kullanır.
+Restore HUD colors, sizes, positioning and animations. Custom skill tracking rules remain intact.	HUD renklerini, boyutlarını, konumlarını ve animasyonlarını varsayılana döndürür. Özel yetenek takip kuralları korunur.
+Zera UI 1.2.16  ·  /zera  ·  /zeraset  ·  Visual sizing, fonts & colors live in Edit HUD.	Zera UI 1.2.16  ·  /zera  ·  /zeraset  ·  Görsel boyut, yazı tipi ve renkler HUD Düzenleyici'dedir.
+Darken skills whose Magicka or Stamina cost exceeds your current resource.	Magicka veya Stamina maliyeti mevcut kaynağını aşan yetenekleri karartır.
+Darken Blastbones/corpse consumers when ESO reports a corpse is required and none is available.	ESO ceset gerektiğini bildirdiğinde ve uygun ceset olmadığında Blastbones ve ceset tüketen yetenekleri karartır.
+Darken enemy-targeted skills when you have no valid attackable target or are out of range.	Saldırılabilir geçerli bir hedefin olmadığında veya menzil dışındayken düşman hedefli yetenekleri karartır.
+Shows the observed or inferred Nothing Wasted countdown on Necromancer tether and corpse skills.	Necromancer bağ ve ceset yeteneklerinde gözlenen veya hesaplanan Nothing Wasted geri sayımını gösterir.
+NPC Dialogue / Quest Accept	NPC Diyaloğu / Görev Kabul
+NPC / Object   [E]	NPC / Nesne   [E]
+Tutorial / Info Tip	Öğretici / Bilgi İpucu
+Player Name   [F]	Oyuncu Adı   [F]
+Removing from area...   [Leave Now]	Bölgeden çıkarılıyorsun...   [Leave Now]
+Turn off HUD preview to test on your bar.	Çubuğunda test etmek için önce HUD önizlemesini kapat.
+Unavailable skill brightness	Kullanılamayan yetenek parlaklığı
+Unavailable skill opacity	Kullanılamayan yetenek saydamlığı
+Channel bar direction	Kanal çubuğu yönü
+Drain (Right to left)	Boşalan (Sağdan sola)
+Fill (Left to right)	Dolan (Soldan sağa)
+Choose whether channeled abilities (such as Fatecarver) drain down from right to left or fill up from left to right like cast-time skills.	Kanallı yeteneklerin (Fatecarver gibi) sağdan sola boşalmasını veya cast süreli yetenekler gibi soldan sağa dolmasını seç.
+Siphon corpse golden loop	Siphon ceset altın ışığı
+Shows the golden loop on Detonating Siphon whenever a corpse is available (and on Mystic/Shocking Siphon when expired or near expiration). While Detonating Siphon is slotted, Venom/Ricochet Skull never shows a golden loop; with Mystic/Shocking Siphon, Skull is suppressed only while Siphon has corpse priority. Bridges off-bar summon corpses and unconsumed active-bar corpses across bar swaps.	Yerde ceset varken Detonating Siphon'da her zaman (Mystic/Shocking Siphon'da ise süre bittiğinde veya bitime yaklaştığında) dönen altın ışığı gösterir. Detonating Siphon takılıyken Venom/Ricochet Skull hiçbir şekilde altın ışık çıkarmaz; Mystic/Shocking Siphon'da ise yalnızca Siphon öncelikliyken Skull bastırılır. Arka bar çağrı cesetlerini ve tüketilmemiş aktif bar cesetlerini bar değişiminde korur.
 ]=])
 local fragments={
     {"Combat HUD  /  Appearance  /  Tracking",TR["Combat HUD  /  Appearance  /  Tracking"]},
@@ -1027,7 +1140,7 @@ local fragments={
     {"Recording: ","Kayıt: "},{" result(s), "," sonuç, "},{"s left."," sn kaldı."},
     {"Drag boxes or widget icons • Snap ","Kutuları veya ikonları sürükle • Izgara "},
 }
-function ZeraUITranslate(value)
+function ZeraUI.Translate(value)
     if type(value)~="string" or value=="" then return value end
     if TR[value] then return TR[value] end
     local color,inner,finish=value:match("^(|c%x%x%x%x%x%x)(.-)(|r)$")

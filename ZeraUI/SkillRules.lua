@@ -1,8 +1,20 @@
--- Curated exact effect IDs from the supplied FAB+ configuration. Only
+-- Curated exact effect IDs. Only
 -- ability-specific observations override native duration; common Major/Minor
 -- buffs, set procs, ambiguous scribing affixes and channels are excluded.
-ZeraUISkillRules={duration={},stacks={},singleTarget={}}
-local R=ZeraUISkillRules
+ZeraUI=ZeraUI or {}
+local ZeraUI = ZeraUI
+local R={duration={},stacks={},singleTarget={}}
+ZeraUI.SkillRules=R
+-- Persistent placed areas own one cast timer, not a timer for each victim.
+-- Explicit identities also protect weapon variants that report Area rather
+-- than Ground in the tooltip. Triggered traps/runes are intentionally absent.
+R.groundTimers={}
+for _,id in ipairs({28858,28807,28854,28849,39052,39053,39073,39067,39011,39012,39018,39028,
+    33376,40242,40255,23182,23205,23200,26188,26858,26869,21752,21755,21758,
+    28876,38689,38695,38788,117805,117850,117854}) do R.groundTimers[id]=true end
+-- Ground-targeted teleports whose tracked duration is a self aura/fatigue,
+-- never a placed ground AoE (Mist Form, Elusive Mist, Blood Mist).
+R.selfTimers={[32986]=true,[38963]=true,[38965]=true}
 local function effect(ability,id,placement)
     R.duration["a:"..ability]={{effect=id,mode="effect",duration=0,nativeFallback=true,placement=placement}}
 end
@@ -15,8 +27,13 @@ effects({[38788]=38791,[38745]=38747,[83216]=83217,[83229]=83230,[83238]=83239,
     [29073]=62648,[29089]=62722,[29078]=62692,[38944]=62682,[38978]=62745,[38970]=62712,
     [38401]=38404})
 -- Dragonknight: morph-specific effects, not shared Major/Minor buffs.
-effects({[23806]=256798,[20816]=262658,[20805]=122658,[20668]=44369,[20917]=31102,
+effects({[23806]=256798,[20805]=122658,[20668]=44369,[20917]=31102,
     [29043]=258658,[31874]=258666,[31888]=258661,[31816]=134340})
+-- These delayed bursts run on the caster, not on the enemy interrupted by
+-- Soul of Flame. Keep the countdown independent of reticle debuff matching.
+for _,id in ipairs({31837,32785,32792,237641}) do
+    R.duration["a:"..id]={{effect=id,mode="cast",duration=4}}
+end
 -- Sorcerer: pets' activated skills, Dark Exchange, Atronachs, Liquid Lightning.
 effects({[24584]=114903,[24589]=114909,[24595]=114908,[77182]=77187,[23316]=77187,
     [77140]=77354,[24636]=77354,[108840]=108842,[23304]=108844,
@@ -52,10 +69,10 @@ effects({[26768]=126890,[40328]=126895,[40317]=126897,[28567]=126370,[40452]=126
 effect(35750,35756,35750); effect(40372,40375,40372); effect(40382,40385,40382)
 effect(40465,40468,40465)
 
--- Additional exact skill/effect identities found in FAB+'s ability table.
+-- Additional exact skill/effect identities.
 -- Shared Major/Minor buffs and script-affix IDs are intentionally omitted.
 effects({[38910]=126667,[28719]=28720,[38405]=38407,[38452]=80625,[38705]=38707,
-    [32632]=137156,[39105]=137184,[39104]=137164,
+    [32632]=137156,[137156]=137156,[39105]=137184,[137184]=137184,[39104]=137164,[137164]=137164,
     [58317]=137206,[128709]=128712,[137861]=137865,[138097]=138098,
     [31642]=48131,[40445]=48136,[103488]=104050,[104059]=104078,
     [61489]=61498,[61519]=61522,[61524]=61526,[24371]=24559,[24578]=24581,
@@ -79,7 +96,7 @@ for _,id in ipairs({61504,61506,40076,40079,37232,40126,40130,40060,
 effects({[40076]=40076,[40079]=40079,[37232]=37232,[40126]=40126,[40130]=40130,[40060]=40060})
 
 -- Exact consecutive phase events; a late fade from an earlier phase must
--- never clear a newer phase. Timings mirror the quoted FAB+ config and are
+-- never clear a newer phase. Timings are fixed and
 -- only used when the game omits a valid expiration for a confirmed gain.
 R.phaseInfo={}
 local function phase(first,second,firstTime,secondTime)
@@ -132,23 +149,29 @@ end
 local function stacks(source,ids) for _,id in ipairs(ids) do R.stacks[id]=source end end
 stacks(122585,{61902,61907}); stacks(122586,{61919,61930}); stacks(122587,{61927,61932})
 stacks(203447,{24165}); stacks(51392,{23234,23236,23277})
-stacks(256798,{23806,256798}); stacks(20824,{20816,20824})
+stacks(256798,{23806,256798})
 stacks(172418,{132141}); stacks(134166,{134160}); stacks(172648,{135841})
 stacks(106208,{32986}); stacks(106209,{38963}); stacks(49247,{38965})
 stacks(215672,{36908}); stacks(103879,{103483,103571,103623,103503,103706,103710})
-stacks(40062,{40060,99781}); stacks(125749,{118226,125750})
+stacks(40062,{40060,99781})
 stacks(38802,{38802}); stacks(100306,{46340,46348,46356}); stacks(100474,{28591,38891,38861})
-stacks(46331,{46331}) -- Crystal Weapon: actual count only; no hard-coded 3.
+stacks(117625,{117624,123699,123704}); stacks(117638,{117637,123718,123719}) -- Venom / Ricochet Skull
+stacks(122658,{20805}); stacks(38747,{38745}) -- Molten Whip (Seething Fury) / Carve
 stacks(63430,{16536,63430}); stacks(63456,{40489,63456}); stacks(63473,{40493,63473})
--- Taunt immunity stacks are target-local and can come from other players.
+-- A confirmed cast of these skills spends their own stack buff at once
+-- (Molten Whip -> Seething Fury, verified live). Used only to end the stack
+-- loop on the cast instead of when the server's zero-stack update arrives.
+R.consumeStackOnCast={[20805]=122658}
 R.targetStacks={[31816]=134340}
-for _,id in ipairs({38989,20492,20496,28306,38256,38250,39475,42056,42060,183430,186531,183165,40336,222966,217180,219972,216674}) do
-    R.targetStacks[id]=52790
-    if id~=183430 and id~=222966 and id~=217180 and id~=219972 and id~=216674 then effect(id,38254) end
+-- Taunts keep their 38254 duration and recipient count only: the target's
+-- taunt-immunity counter (52790) is not ours and is never shown as a badge.
+for _,id in ipairs({38989,20492,20496,28306,38256,38250,39475,42056,42060,186531,183165,40336}) do
+    effect(id,38254)
 end
 stacks(184220,{183261,198282,186189,198288,186191,198292,183537,198309,186193,198330,186200,198537,
-    183447,198563,186207,198564,186209,198567,183241,184362,185901,185823,238174,238249,238482})
-stacks(267744,{58405,58742,58864,58798}); stacks(137189,{137184,39105})
+    183447,198563,186207,198564,186209,198567,183241,184362,185901,185823,238174,238249,238482,
+    185794,188658,185803,188787,182977,188780,185805,193331,183122,193397,186366,193398})
+stacks(267744,{58405,58742,58864,58798}); stacks(137184,{39105,137184})
 
 -- Single-target identities: target transfer replaces the previous instance.
 for _,id in ipairs({28025,28308,28311,24326,24330,24328}) do
@@ -207,16 +230,20 @@ shared({[38814]=131562,[38807]=61745,[28304]=61723,[38268]=61723,[38264]=61708,
     [183648]=61694,[185908]=61694,[186477]=61694,[238256]=61694,
     [122174]=106754,[122388]=106754,[122391]=106754})
 -- Exact, non-shared effect IDs can use the usual observation path.
-effects({[25375]=234617,[25380]=234617,[32633]=137257,[39113]=45834,[39114]=137312,
-    [39075]=32455,[39076]=32455,[38965]=49268})
+effects({[25375]=234617,[25380]=234617,[32633]=137257,[39114]=137312,
+    [39075]=32455,[39076]=32455,
+    [32986]=106208,[38963]=106209,[23234]=51392,[23236]=51392,[23277]=51392})
+-- Blood Mist (38965): 20s self aura (49268) outlives the 4s Fatigue debuff (49247).
+-- Never fall back to ESO's native slot timer, which only reports the 4s debuff.
+R.duration["a:38965"]={{effect=49268,mode="auto",duration=20}}
 -- Only known Goading variants; crafted scripts are checked before binding.
 R.craftedTaunt={ [217180]=true,[219972]=true,[222966]=true,[216674]=true }
 R.tauntRule={{effect=38254,mode="effect",duration=0,nativeFallback=true,shared=true}}
 -- Independent charge/proc state, never inherited from a different slot.
-R.chargeSkills={[256798]=5,[262658]=5,[20824]=5,[46331]=0,
+R.chargeSkills={[256798]=5,[20824]=5,[46331]=3,
     [35750]=1,[40372]=1,[40382]=1,[40465]=1,[37475]=1}
 R.trapEffects={[35750]=35756,[40372]=40375,[40382]=40385,[40465]=40468,[37475]=76639}
-R.chargeAliases={[23806]=256798,[20816]=20824,[262658]=20824}
+R.chargeAliases={[23806]=256798,[20816]=20824}
 R.chargeTrigger={[143808]=46331}
 R.readyProcs={[86027]=91416}
 R.contingency={}
@@ -229,4 +256,94 @@ R.ultPassives={
     [27]={name="Prism",duration=6,ids={31746,45217}},
     [133]={name="Corpse Consumption",duration=16,ids={120611,120612}},
     [219]={name="Implacable Outcome",duration=8,ids={185051,185070}},
+}
+
+-- Explicit rendering semantics are independent of the global stack threshold.
+R.noStackGlow={}
+-- Cost penalties (Bolt Escape / Mist Form), toggle ramps (Blood Frenzy),
+-- Blood Hunger, Crux generators (Runeblades / Runemend), healer Crux beam
+-- (Remedy Cascade), Leeching Strikes, and Chaotic Whirlwind never light the
+-- stack golden loop or turn their stack badge gold.
+for _,id in ipairs({23234,23236,23277,32986,38963}) do R.noStackGlow[id]=true end
+for _,id in ipairs({58405,58798,58742,58864,61902,61907,61919,61930,61927,61932,
+    132141,134160,135841,36908,28591,38891,38861,
+    185794,188658,185803,188787,182977,188780,
+    183261,198282,186189,198288,186191,198292,
+    183537,198309,186193,198330,186200,198537,238482}) do R.noStackGlow[id]=true end
+-- Timed DoTs, buffs, HoTs and shields whose stacks are duration/recovery/passive
+-- counters rather than a "fire now!" proc: suppress stack golden loop & gold
+-- badge, while KEEPING the normal expiry golden loop near expiration.
+R.noStackLoop={}
+for _,id in ipairs({38745,39105,137184,38965,38802,40060,99781,
+    103483,103571,103623,103503,103706,103710,
+    183447,198563,186207,198564,186209,198567}) do R.noStackLoop[id]=true end
+-- Explicit golden-loop thresholds; Focus variants light up whenever their
+-- spectral bow proc can be fired (4 stacks for Relentless Focus, 5 for
+-- Grim Focus and Merciless Resolve).
+R.stackReadyAt={[24165]=4,[61902]=5,[61907]=5,[61919]=5,[61930]=5,[61927]=4,[61932]=4}
+R.focusRequired={[61902]=5,[61907]=5,[61919]=5,[61930]=5,[61927]=4,[61932]=4}
+-- All Focus variants fire their spectral bow at an enemy once ready.
+R.focusTarget={[61902]=true,[61907]=true,[61919]=true,[61930]=true,[61927]=true,[61932]=true}
+R.noExpiryGlow={}
+for _,id in ipairs({39077,62988,131562,45834,137257,137312,130129,178330,125750,34733,25256}) do R.noExpiryGlow[id]=true end
+R.noNativeTimer={[46324]=true,[114716]=true}
+for _,id in ipairs({126659,38687,38685,43714,33386,34843,34851,117888,115307,117940,117919,115410,118367,118379}) do R.noNativeTimer[id]=true end
+R.noExpiryGlow[267744]=true
+R.stackOnlyEffects={[267744]=true} -- Blood Hunger: stack badge, never a duration timer.
+R.authoritativeStacks={[267744]=true,[122585]=true,[122586]=true,[122587]=true,[184220]=true,[203447]=true}
+R.fragProc={[46324]=true,[114716]=true}
+R.noDurationFill={[46331]=true,[46324]=true,[114716]=true,[24165]=true,
+    [256798]=true,[20824]=true,[20805]=true}
+for id in pairs(R.focusRequired) do R.noDurationFill[id]=true end
+R.duration["a:46331"]={{effect=46331,mode="auto",duration=6,castDurationAPI=true}}
+R.phaseBadge={[24330]=true}
+R.fixedObservedDuration={[117805]=10} -- Boneyard's observed ground instance
+
+-- Ferocious Roar: its group Major Courage is distinct from Off Balance and
+-- the other roar buff. The second counter is plain text on the top right.
+R.duration["a:39113"]={
+    {effect=109966,mode="cast",duration=20},
+    {mode="off",effect=0,duration=0},
+    {effect=131353,mode="effect",duration=0},
+}
+R.sharedRecipients[39113]=109966
+R.groupBuffEffects[109966]=true
+R.allyCounts[109966]=true
+R.topRightTimer={[39113]=true}
+-- Purchased mastery only, with no synthetic cast timer.
+R.wardMastery={}
+for _,id in ipairs({28418,29482,29489}) do
+    R.wardMastery[id]={{effect=id,mode="effect",duration=0,nativeFallback=true},
+        {effect=268274,mode="effect",duration=0}}
+end
+-- Remaining explicit observations. Proc and shared stack
+-- identities are deliberately separated from actual duration countdowns.
+shared({[29173]=61743,[40195]=61744,[116095]=61665})
+effects({[46324]=46327,[114716]=46327,[117637]=117638,[123718]=117638,[123719]=117638,
+    [117624]=117625,[123699]=117625,[123704]=117625})
+for _,id in ipairs({46324,114716}) do R.duration["a:"..id][1].nativeFallback=false end
+-- Tethers start on confirmed use; the observed effect replaces the fallback.
+for _,id in ipairs({116445,118009,118764,116450,118123,118071}) do
+    local rule=R.duration["a:"..id][1]
+    rule.mode="auto"; rule.duration=(id==116445 or id==118009 or id==118764) and 20 or 12
+end
+-- Actual Blood Hunger meter; no native counter from a different skill.
+effects({[58405]=267744,[58798]=267744})
+effect(117805,117805)
+
+-- Necromancer Siphon corpse golden loop & off-bar summon corpse bridge.
+-- Corpse lifetimes match ESO Update 5.3.4+ (6 s Blastbones/Sacrifice, 10 s Skeletal/Spirit).
+R.skullSlots={[117624]=true,[123699]=true,[123704]=true,[117637]=true,[123718]=true,[123719]=true}
+R.skullCorpseCast={[123704]=true,[123719]=true}
+R.corpseSummons={
+    [114860]=6000,[117330]=6000,[117690]=6000,[117693]=6000, -- Sacrificial Bones / Blighted Blastbones
+    [114317]=10000,[118680]=10000,[118726]=10000, -- Skeletal Mage / Archer / Arcanist
+    [115710]=10000,[118912]=10000,[118840]=10000, -- Spirit Mender / Guardian / Intensive Mender
+}
+R.corpseSummonCombatOnly={[114860]=true,[117330]=true,[115710]=true,[118912]=true,[118840]=true}
+R.boneArmorCorpse={[115206]=true,[118237]=true,[118244]=true} -- Living Corpse on cast in combat (10 s CD)
+R.corpseConsumers={
+    [115252]=true,[117805]=true,[117850]=true,[117854]=true, -- Boneyard / Unnerving / Avid
+    [115315]=true,[118017]=true,[118809]=true, -- Life amid Death / Renewing / Enduring Undeath
+    [115410]=true,[118367]=true,[118379]=true, -- Reanimate / Renewing Animation / Animate Blastbones
 }

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Zera UI — a free combat HUD for The Elder Scrolls Online, v1.2.16."><meta name="theme-color" content="#f0e8d2"><title>Changelog · Zera UI</title><style>@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+:root{--ink:#15151a;--paper:#f0e8d2;--sand:#e5dac0;--yellow:#f5c641;--blue:#4488cb;--green:#82c7a7;--darkgreen:#10694f;--line:3px solid var(--ink);--shadow:5px 5px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--sand);color:var(--ink);font-family:Rajdhani,Arial,sans-serif;font-size:19px;line-height:1.5;font-weight:600}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px dashed var(--darkgreen);outline-offset:4px}button{font:inherit;cursor:pointer}h1,h2,h3,h4,strong,b{font-weight:700}h1,h2,h3,h4{line-height:1.06;margin:0}h1{font-size:clamp(38px,7vw,72px);letter-spacing:-1px}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:25px}p{margin:12px 0}img{display:block;max-width:100%;height:auto}header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:var(--line)}.nav{max-width:1320px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:700;font-size:30px;text-decoration:none;letter-spacing:1px;white-space:nowrap;line-height:1}.brand span{background:var(--yellow);border:2px solid var(--ink);padding:0 5px;box-shadow:3px 3px 0 var(--ink)}.navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}.navlinks a,.btn,.lang a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:2px solid var(--ink);padding:7px 14px;font-size:17px;font-weight:700;text-decoration:none;background:var(--paper);box-shadow:3px 3px 0 var(--ink);line-height:1.08}.navlinks a[aria-current=page]{background:var(--blue)}.navlinks a:hover,.btn:hover,.lang a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.navlinks a:active,.btn:active,.lang a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.navlinks a.download,.btn.primary{background:var(--yellow)}.lang{display:flex;gap:3px;border:0}.lang a{padding:7px 9px;min-width:38px}.lang a[aria-current=true]{background:var(--darkgreen);color:var(--paper)}
+.wrap{max-width:1320px;margin:auto;padding:32px 28px 56px}.hero{border:var(--line);background:var(--paper);box-shadow:var(--shadow)}.hero img{width:100%}.hero-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;align-items:center;padding:20px 24px;border-top:var(--line)}.hero-actions .btn{min-height:52px;padding:11px 20px;font-size:20px}.dl-cluster{display:inline-flex;align-items:stretch;gap:10px;flex-wrap:nowrap}.dl-btn{gap:9px;white-space:nowrap}.dl-ico{flex-shrink:0}.dl-stat{display:inline-flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:6px 15px;border:2px solid var(--ink);background:var(--sand);box-shadow:3px 3px 0 var(--ink);line-height:1;white-space:nowrap}.dl-stat-label{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--darkgreen)}.dl-stat-val{display:inline-flex;align-items:center;gap:7px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}.dl-dot{width:8px;height:8px;background:var(--darkgreen);border:1.5px solid var(--ink);display:inline-block;flex-shrink:0}.hero-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.tag{display:inline-block;background:var(--green);border:2px solid var(--ink);font-size:16px;font-weight:700;padding:4px 10px;line-height:1.15}.tag-dl{display:inline-flex;align-items:center;gap:6px;background:var(--sand);font-variant-numeric:tabular-nums}.hero-secondary .tag{margin-left:4px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px;margin-top:34px;align-items:start}.sidebar{border:var(--line);background:var(--paper);box-shadow:var(--shadow);position:sticky;top:105px;max-height:calc(100vh - 128px);overflow:auto}.sidebar-title{display:block;color:var(--paper);background:var(--ink);padding:10px 13px;font-size:20px;letter-spacing:.4px}.sidebar a{display:block;padding:8px 13px;font-weight:700;line-height:1.2;border-bottom:1px solid var(--ink);text-decoration:none}.sidebar a:last-child{border-bottom:0}.sidebar a:hover,.sidebar a:focus-visible{background:var(--yellow)}.doc{min-width:0;border:var(--line);box-shadow:var(--shadow);background:var(--paper);padding:24px 28px}.doc h1{font-size:clamp(32px,5vw,56px);padding:6px 0 15px}.doc h2{border-top:var(--line);border-bottom:var(--line);background:var(--yellow);margin:36px -28px 17px;padding:12px 28px;letter-spacing:.1px}.doc h2:first-child{margin-top:-24px;border-top:0}.doc h3{border-left:6px solid var(--blue);padding:3px 0 3px 11px;margin:26px 0 12px}.doc h4{margin:21px 0 7px;font-size:22px}.doc a:not(.btn){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;overflow-wrap:anywhere}.doc a:hover{color:var(--darkgreen)}.doc table{width:100%;border-collapse:collapse;margin:18px 0;border:2px solid var(--ink);font-size:18px}.doc th,.doc td{padding:10px 12px;border:1px solid var(--ink);vertical-align:top;overflow-wrap:anywhere}.doc th{background:var(--blue);font-weight:700;font-size:20px;text-align:left}.doc tbody tr:nth-child(even){background:#e4dac2}.doc td img{margin:auto;max-height:450px;width:auto;object-fit:contain}.doc p>img,.doc p>a>img{margin:18px auto;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);max-height:650px;object-fit:contain}.doc img{height:auto;max-width:100%}.doc sub{font-size:16px;vertical-align:baseline}.doc code{font-size:.88em;background:var(--sand);border:1px solid var(--ink);padding:1px 4px;overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;border:2px solid var(--ink);background:var(--sand);padding:14px;overflow:auto}.doc pre code{border:0;padding:0}.doc blockquote,.doc .note,.doc .tip,.doc .warning,.doc .important{margin:20px 0;padding:12px 16px;border:2px solid var(--ink);background:var(--green);box-shadow:3px 3px 0 var(--ink)}.doc .tip{background:var(--yellow)}.doc .title{font-weight:700;text-transform:uppercase}.doc .title p{margin:0}.doc ul,.doc ol{padding-left:26px}.doc li{padding-left:3px;margin:6px 0}.doc hr{border:none;border-top:2px solid var(--ink)}.table-wrap{overflow-x:auto;max-width:100%}.table-wrap table{min-width:400px}.table-wrap table:not(:has(th)){min-width:0}.guide-hero{padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}.guide-hero-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.guide-hero h1{font-size:clamp(32px,5vw,56px)}.guide-hero .btn{min-height:52px;padding:11px 20px;font-size:20px}.footer{border-top:var(--line);background:var(--ink);color:var(--paper);padding:24px;text-align:center;font-size:16px}.footer a{margin:0 8px}.release-banner{background:var(--yellow);padding:18px 24px;border:var(--line);box-shadow:var(--shadow);display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}.release-banner a{margin-left:auto}.release-banner h1{font-size:48px}.skip{position:absolute;top:-100px;left:20px;background:var(--yellow);padding:10px}.skip:focus{top:0;z-index:30}
+@media(max-width:1080px){.hero-actions{flex-direction:column;align-items:stretch;gap:14px}.hero-secondary{padding-top:14px;border-top:2px dashed rgba(21,21,26,.22)}.hero-secondary .tag{margin-left:auto}}
+@media(max-width:900px){.navlinks{margin-left:0}.nav{gap:12px}.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.sidebar a{display:inline-block;border-bottom:0;border-right:1px solid var(--ink)}.sidebar-title{display:block}.wrap{padding:22px 18px 40px}html{scroll-padding-top:145px}.doc{padding:22px 20px}.doc h2{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}.doc h2:first-child{margin-top:-22px}}
+@media(max-width:600px){.dl-cluster{width:100%}.dl-btn{flex:1;min-width:0;padding:10px 14px;font-size:18px}.dl-stat{padding:6px 12px}.dl-stat-val{font-size:20px}.hero-secondary .btn{flex:1 1 150px}.hero-secondary .tag{margin-left:0;width:100%;text-align:center}}
+@media(max-width:520px){.nav{padding:12px;gap:9px}.navlinks{gap:5px}.navlinks a,.lang a{padding:6px 8px;font-size:15px;min-height:36px;box-shadow:2px 2px 0 var(--ink)}.navlinks .download{display:none}.wrap{padding:16px 12px 36px}.hero-actions{padding:16px 14px}.doc{padding:17px 14px;font-size:18px}.doc h2{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.doc h2:first-child{margin-top:-17px}.doc th,.doc td{padding:8px}.guide-hero{padding:18px 14px}.release-banner h1{font-size:36px}.release-banner a{margin-left:0}.brand{font-size:27px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.navlinks a:hover,.lang a:hover{transform:none}}
+
+.landing{max-width:1100px;margin:auto;padding:48px 28px 72px;min-height:calc(100vh - 170px)}.landing-title{display:inline-block;margin-bottom:22px}.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}.project{display:block;border:var(--line);background:var(--paper);box-shadow:var(--shadow);text-decoration:none}.project:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}.project:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.project img{width:100%;border-bottom:var(--line)}.project-body{padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.project-body h2{font-size:34px;margin-right:auto}.project-meta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}.project-body p{margin:0;width:100%}
+@media(prefers-reduced-motion:reduce){.project:hover{transform:none}}</style><link rel="stylesheet" href="assets/style.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header><nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html">Selman <span>VURAL</span></a><div class="navlinks"><a href="zeraui.html">Zera UI</a><a href="guide.html">User guide</a><a href="changelog.html" aria-current="page">Changelog</a><a href="ZeraUI.zip" class="download" download>Download</a></div><div class="lang" aria-label="Language"><a href="changelog.html" aria-current="true">EN</a><a href="changelog-tr.html" aria-current="false">TR</a></div></nav></header>
+<main id="main" class="wrap"><section class="hero guide-hero"><div class="guide-hero-head"><h1>Changelog</h1><span class="tag">v1.2.16</span></div><div class="dl-cluster"><a class="btn primary dl-btn" href="ZeraUI.zip" download><svg class="dl-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg><span>Download ZeraUI v1.2.16</span></a><div class="dl-stat" aria-live="polite" title="Total downloads"><span class="dl-stat-label">Downloads</span><span class="dl-stat-val"><span class="dl-dot" aria-hidden="true"></span><span id="download-count">—</span></span></div></div></section><div class="layout"><aside class="sidebar" aria-label="VERSIONS"><span class="sidebar-title">VERSIONS</span><a href="#v1-2-16">v1.2.16</a><a href="#v1-2-15">v1.2.15</a><a href="#v1-2-14">v1.2.14</a><a href="#v1-2-13">v1.2.13</a><a href="#v1-2-12">v1.2.12</a><a href="#v1-2-11">v1.2.11</a><a href="#v1-2-1">v1.2.1</a><a href="#v1-2-0">v1.2.0</a><a href="#v1-1-96">v1.1.96</a><a href="#v1-1-95">v1.1.95</a><a href="#v1-1-94">v1.1.94</a><a href="#v1-1-93">v1.1.93</a><a href="#v1-1-92">v1.1.92</a><a href="#v1-1-91">v1.1.91</a><a href="#v1-1-9">v1.1.9</a><a href="#v1-1-8">v1.1.8</a><a href="#v1-1-7">v1.1.7</a><a href="#v1-1-6">v1.1.6</a><a href="#v1-1-5">v1.1.5</a><a href="#v1-1-4">v1.1.4</a><a href="#v1-1-3">v1.1.3</a><a href="#v1-1-2">v1.1.2</a><a href="#v1-1-1">v1.1.1</a><a href="#v1-1-0">v1.1.0</a><a href="#v1-0-3">v1.0.3</a><a href="#v1-0-2">v1.0.2</a><a href="#v1-0-1">v1.0.1</a><a href="#v1-0-0">v1.0.0</a></aside><article class="doc"><h2 id="v1-2-16">v1.2.16</h2>
+<ul>
+<li><strong>Duration fill:</strong> Fixed Ulfsild's Contingency (including Bloody Contingency) and Fetcher Infection not showing the green timer fill during their active countdown after triggering. The fill remains hidden while the ready/armed glow is active.</li>
+<li><strong>Mist Form &amp; Bolt Escape:</strong> Fixed Blood Mist stopping after its 4-second Fatigue debuff instead of tracking the full 20-second duration, and added 4-second Fatigue timer tracking for Mist Form, Elusive Mist and Bolt Escape morphs alongside their stack counts.</li>
+</ul>
+
+<h2 id="v1-2-15">v1.2.15</h2>
+<ul>
+<li><strong>Traveling Knife:</strong> Fixed Warrior's Opportunity (5s) and Assassin's Misery (10s) timers sometimes not appearing on cast, especially in groups when another player already applied the debuff or during recasts and target switches.</li>
+</ul>
+
+<h2 id="v1-2-14">v1.2.14</h2>
+<ul>
+<li><strong>Stampede:</strong> Fixed the ground AoE timer not starting when charging onto your current target, and prevented early target death or recasts from clearing the remaining 15-second countdown.</li>
+</ul>
+
+<h2 id="v1-2-13">v1.2.13</h2>
+<ul>
+<li><strong>Curved resource bars:</strong> Added an option to swap Magicka and Stamina on the curved layout, placing Magicka on the upper arc and Stamina (along with its regeneration, dodge and mount markers) on the lower arc.</li>
+<li><strong>Fonts &amp; badges:</strong> Refined Rajdhani outlines, added native outline + shadow text styles (with Thick outline + shadow as the new default), and centered icon timers and enlarged stack/corner badges inside skill slots.</li>
+</ul>
+
+<h2 id="v1-2-12">v1.2.12</h2>
+<ul>
+<li><strong>Golden Loop:</strong> Removed unwanted stack glows and gold badges from non-proc skills across classes, while preserving appropriate expiry warnings and 3-Crux proc glows.</li>
+<li><strong>Necromancer Siphon:</strong> Added an optional corpse-ready Golden Loop (enabled by default) with Skull priority and corpse tracking across weapon swaps. Detonating Siphon glows whenever a corpse is available; Mystic and Shocking Siphon glow near or after expiry.</li>
+<li><strong>Siphon &amp; Power Lash:</strong> Each cast now plays an instant Golden Loop exit animation and the glow returns if another corpse or charge is available.</li>
+</ul>
+
+<h2 id="v1-2-11">v1.2.11</h2>
+<ul>
+<li><strong>Corpse-required skills:</strong> Fixed icon darkening when the native Action Bar is hidden. Icons brighten as soon as a corpse becomes available.</li>
+<li><strong>Ground AoE timers:</strong> Fixed missing or disappearing timers for Boneyard, Wall of Elements, Caltrops, Liquid Lightning, Spear Shards, Stampede, Endless Hail, Cleansing Ritual and other ground abilities.</li>
+</ul>
+
+<h2 id="v1-2-1">v1.2.1</h2>
+<ul>
+<li><strong>Corpse-required skills:</strong> Fixed icon darkening for Necromancer corpse-required skills and Templar Repentance, including Vengeance variants.</li>
+<li><strong>Grim Focus &amp; morphs:</strong> Golden Loop and gold stack badges now activate at 4 stacks for Relentless Focus and 5 for Grim Focus and Merciless Resolve. Cast feedback is instant and the glow returns if another bow proc is ready.</li>
+<li><strong>Werewolf:</strong> Restored Brutal Pounce / Brutal Carnage Bleed tracking (1&ndash;3 stacks, 12/22/32 seconds) across morph switches and targets, including when looking away. Removed obsolete Ruinous Scythe stack tracking.</li>
+</ul>
+
+<h2 id="v1-2-0">v1.2.0</h2>
+<ul>
+<li><strong>Full PC-Gamepad support:</strong> All combat HUD widgets and Default, Custom and Curved resource bars now work in Gamepad mode, with seamless Keyboard &harr; Gamepad switching and native Xbox/PlayStation button icons.</li>
+<li><strong>HUD customization:</strong> Edit Mode, Preview, Tracking Studio, skill tooltips and supported native prompt movers now work in PC-Gamepad mode.</li>
+<li><strong>Performance:</strong> Reduced unnecessary processing, memory allocations and game API calls.</li>
+<li><strong>Skill timers:</strong> Fixed disappearing timers during rapid casts, bar swaps, recasts and buff overrides. Improved Frozen Colossus tracking and preserved timers, charges and stacks across temporary bars.</li>
+<li><strong>Last-target tracking:</strong> With the option enabled, DoTs and debuffs retain both timers and stacks when looking away, until expiry or target death.</li>
+<li><strong>Golden Loop:</strong> Improved Flame Lash / Power Lash Off Balance feedback and Molten Whip animations; removed Molten Whip's green duration fill.</li>
+<li><strong>Action Bar &amp; settings:</strong> Fixed Lucent Citadel puzzle and other cooldown greyouts, Traveling Knife debuff tracking, per-skill visual overrides, Ulfsild's Contingency in Gamepad mode and localization issues.</li>
+</ul>
+
+<h2 id="v1-1-96">v1.1.96</h2>
+<ul>
+<li><strong>General bug fixes.</strong></li>
+</ul>
+
+<h2 id="v1-1-95">v1.1.95</h2>
+<ul>
+<li><strong>Taunt tracking:</strong> Removed unnecessary stack badges and fixed timers and enemy counts when another player takes over a taunt or the target dies.</li>
+<li><strong>Golden Loop:</strong> Fixed spent-stack glows and repeated entry animations on weapon swaps. Unavailable skills no longer interrupt ready glows unless the weapon is wrong.</li>
+<li><strong>Molten Whip:</strong> Full-stack casts now trigger the exit animation immediately. Loops ending on the inactive bar disappear without a delayed exit animation.</li>
+<li><strong>Stacked skills:</strong> Removed extra after-expiry Golden Loops from stacked skills.</li>
+<li><strong>Group buffs:</strong> Recipient counts remain accurate when another source refreshes the same Major/Minor buff.</li>
+<li><strong>Gorethief:</strong> Ready glow and flash now appear only at 10 stacks.</li>
+<li><strong>Roaring Opportunist + Jorvuld's Guidance:</strong> Fixed the duration bonus being applied twice.</li>
+<li><strong>Spaulder of Ruin:</strong> Now counts allies currently affected by your aura (up to 6).</li>
+<li><strong>Symphony of Blades:</strong> Added 18-second cooldown tracking.</li>
+<li><strong>Oakensoul Ring:</strong> Automatically displays a single skill bar when equipped.</li>
+<li><strong>Edit Mode &amp; Attribute Bars:</strong> Fixed the color picker closing unexpectedly and a login/scene-change error when Default Attribute Bar glow removal is enabled.</li>
+</ul>
+
+<h2 id="v1-1-94">v1.1.94</h2>
+<ul>
+<li><strong>Anthelmir's Construct:</strong> Added 10-second cooldown and 5-second armor reduction tracking, including the 5-second cooldown reduction when touching the axe.</li>
+<li><strong>Stack-consuming sets:</strong> Gorethief and similar sets reset spent stacks immediately without incorrectly clearing refreshed buffs.</li>
+<li><strong>Maintenance:</strong> Internal code cleanup and reliability improvements.</li>
+</ul>
+
+<h2 id="v1-1-93">v1.1.93</h2>
+<ul>
+<li><strong>Warden portals:</strong> Fixed Frozen Gate, Frozen Device and Frozen Retreat counts and repeated expiry flashes when multiple portals are placed.</li>
+<li><strong>Shield charges:</strong> Recasting Shimmering Shield or Annulment no longer wipes fresh charges.</li>
+<li><strong>Crystal Weapon:</strong> Recasting preserves all three charges and the six-second timer.</li>
+<li><strong>Carve:</strong> Improved stack accuracy across bosses and adds.</li>
+</ul>
+
+<h2 id="v1-1-92">v1.1.92</h2>
+<ul>
+<li><strong>Build swaps:</strong> Fixed old skill stacks and glows carrying over to newly equipped skills when switching builds (including Wizard's Wardrobe).</li>
+<li><strong>Major/Minor buffs:</strong> Personal cast timers survive an external refresh of the same buff while still clearing on genuine expiry or removal.</li>
+</ul>
+
+<h2 id="v1-1-91">v1.1.91</h2>
+<ul>
+<li><strong>HUD layering:</strong> Combat widgets no longer overlap addon and game windows such as Wizard's Wardrobe.</li>
+<li><strong>Cast Bar:</strong> Improved vertical text alignment and added a text offset slider.</li>
+<li><strong>Golden Loop:</strong> Added an adjustable after-expiry glow duration (0&ndash;10 seconds, default 1 second).</li>
+<li><strong>Smoother animations:</strong> Upgraded Golden Loop to 128 frames (~111 FPS at default speed), with no additional rendering calls.</li>
+</ul>
+
+<h2 id="v1-1-9">v1.1.9</h2>
+<ul>
+<li><strong>Skill readability:</strong> Unavailable active-bar skills now stay colored while dimmed, matching ESO's native style.</li>
+<li><strong>Appearance:</strong> Added unavailable skill brightness and opacity sliders and expanded the inactive icon opacity range.</li>
+<li><strong>Channel Bar:</strong> Added Drain / Fill direction options.</li>
+<li><strong>Golden Loop:</strong> Inactive-bar glow is enabled by default for new profiles.</li>
+</ul>
+
+<h2 id="v1-1-8">v1.1.8</h2>
+<ul>
+<li><strong>Stack tracking:</strong> Removed unnecessary polling for Crystal Weapon, Bound Armaments and Grim Focus while preserving immediate stack updates and reload recovery.</li>
+<li><strong>General performance:</strong> Reduced repeated timer formatting, API calls and redundant hotbar refreshes; improved native ESO integration and Banner Bearer tracking.</li>
+</ul>
+
+<h2 id="v1-1-7">v1.1.7</h2>
+<ul>
+<li><strong>Performance &amp; compatibility:</strong> Reduced combat processing spikes and unnecessary HUD updates, improved ESOUI compliance, and updated the LibAddonMenu dependency.</li>
+</ul>
+
+<h2 id="v1-1-6">v1.1.6</h2>
+<ul>
+<li><strong>Active bar position:</strong> Choose Default, Top or Bottom for the active weapon bar, with live Edit Mode and Preview support.</li>
+<li><strong>Hide idle skills:</strong> Optionally hide idle inactive-bar slots while keeping active timers, stacks, procs and animations visible.</li>
+<li><strong>Golden Loop redesign:</strong> New radiant gold borders, entry bursts and exit shockwaves for skills and set cooldowns.</li>
+<li><strong>Proc feedback:</strong> Crystal Fragments now triggers Golden Loop; consuming supported procs plays an immediate exit shockwave.</li>
+<li><strong>Performance:</strong> Improved effect timer, font and animation efficiency.</li>
+<li><strong>Stability:</strong> Fixed sample icon flashes, proc-glow flicker, auxiliary counts and Preview/hidden-slot cleanup.</li>
+</ul>
+
+<h2 id="v1-1-5">v1.1.5</h2>
+<ul>
+<li><strong>Active bar on top:</strong> Optional automatic positioning on weapon swaps.</li>
+<li><strong>Single-bar layouts:</strong> Werewolf and other single-bar skill rows are centered between Potion and Ultimate.</li>
+<li><strong>Native HUD movers:</strong> Added movable interaction prompts, tutorial tips and NPC dialogue/quest windows in Edit Mode.</li>
+<li><strong>Compatibility:</strong> Optional AbilityIconsFramework support for skill, Ultimate and Quickslot icons.</li>
+<li><strong>Resource bars:</strong> Disabled low-health warnings while dead; improved native bar restoration, layout transitions and Quickslot updates.</li>
+<li><strong>Cast Bar:</strong> Improved queued casts, GCD timing, rapid bar swaps, interruptions and Meditate toggles.</li>
+<li><strong>Combat tracking:</strong> Fixed group buff counts after resurrection, Synergy alerts, Crystal Weapon, Off Balance and multiple set trackers including Huntsman's Warmask, Turning Tide and Z'en.</li>
+<li><strong>Edit Mode &amp; Studio:</strong> Improved Preview, dragging, resets, native prompt positioning, tracking controls and Turkish localization.</li>
+</ul>
+
+<h2 id="v1-1-4">v1.1.4</h2>
+<ul>
+<li><strong>Combat HUD performance:</strong> Optimized action bar rendering, skill tracking, Cast Bar, resource bars and effect widgets. In a 30-second dummy benchmark, total addon Lua time fell by 28.7% (592.93 ms &rarr; 422.67 ms).</li>
+<li><strong>Synergy compatibility:</strong> Full coexistence with BSC's Advanced Synergy 2.3.8 without disabling Zera UI Synergy.</li>
+<li><strong>Reliability:</strong> Improved cast queuing, raid tracking, Off Balance, Power Lash, Class Mastery, Quickslot and Preview behavior; cleaned up unused code.</li>
+</ul>
+
+<h2 id="v1-1-3">v1.1.3</h2>
+<ul>
+<li><strong>HUD efficiency:</strong> Reduced unnecessary updates across action bars, buff/debuff grids, target and group counters, Quickslot, Cast Bar, Ultimate and Set Cooldowns.</li>
+<li><strong>Power Lash:</strong> Improved charge and duration accuracy during fast weaving and animation cancels; spent charges show the remaining cooldown in red.</li>
+<li><strong>Preview:</strong> Fixed the sample Cast Bar remaining visible after disabling and re-enabling the addon.</li>
+</ul>
+
+<h2 id="v1-1-2">v1.1.2</h2>
+<ul>
+<li><strong>SavedVariables reset:</strong> Updating to v1.1.2 resets HUD positions, appearance, filters, custom tracking rules and the settings keybind. Reconfigure your layout after updating.</li>
+<li><strong>Native HUD:</strong> Fixed restoration of ESO's Action Bar, Attribute Bars and buff/debuff containers when switching layouts or disabling Zera UI.</li>
+<li><strong>Cast Bar:</strong> Fixed consecutive and queued cast timers.</li>
+<li><strong>Edit Mode:</strong> Fixed color picker interactivity, dragging, arrow offsets and custom UI-scale alignment for interaction prompts and Leave Now.</li>
+<li><strong>Tracking &amp; Studio:</strong> Improved Off Balance, target ownership, input hints and validation.</li>
+<li><strong>Performance:</strong> Reduced redundant HUD monitoring, combat effect allocations and layout updates.</li>
+</ul>
+
+<h2 id="v1-1-1">v1.1.1</h2>
+<ul>
+<li><strong>Edit Mode:</strong> Switch Attribute Bar modes directly from HUD Overview, Inspector or context menus, with Settings synchronization and Cancel support.</li>
+<li><strong>HUD editing:</strong> Improved native context menus, widget selection, drag cancellation, reset behavior and interaction prompt positioning.</li>
+<li><strong>Settings &amp; tracking:</strong> Fixed default resets, layout refreshes, set ready sounds and Studio/Effect Finder behavior; removed the unused font comparison dialog.</li>
+</ul>
+
+<h2 id="v1-1-0">v1.1.0</h2>
+<ul>
+<li><strong>Interactive HUD Editor &amp; Live Inspector:</strong> Redesigned Edit Mode with a HUD element list, live customization, alignment grid, arrow nudging, resizing, context menus and complete Save/Cancel support.</li>
+<li><strong>Unified resource bars:</strong> Improved Default, Custom and Curved resource bars with consistent shield, trauma, healing and low-health warnings.</li>
+<li><strong>Set tracking:</strong> Automatic Perfected set recognition, No-Proc Cyrodiil detection and Jorvuld's Guidance duration scaling.</li>
+<li><strong>Settings:</strong> Simplified the menu into six sections and moved widget styling to Edit Mode. Removed the unused Action Bar outside-combat toggle; Set Cooldown and Effect Grid options remain.</li>
+<li><strong>Action Bar &amp; Class Mastery:</strong> Fixed bar-swap flicker and stack-gated skill darkening; improved subclassing and localized tracking, including Landslide and Inexorable Descent.</li>
+<li><strong>Sets:</strong> Improved Turning Tide, Spaulder of Ruin, Bloodlord's Embrace, Roaring Opportunist, Huntsman's Warmask, Magma Incarnate and ready sounds.</li>
+<li><strong>Resource bars &amp; UI:</strong> Fixed Curved Bar visibility, shields, mount icons, native bar restoration, UI scaling and Studio/Settings issues.</li>
+<li><strong>Performance:</strong> Reduced combat, gear and boss-tracking overhead and unnecessary widget updates.</li>
+</ul>
+
+<h2 id="v1-0-3">v1.0.3</h2>
+<ul>
+<li><strong>Curved resource bars:</strong> Added health, stamina and magicka arcs with stamina regeneration ticks, dodge fatigue/mount stamina and post-dodge stamina markers.</li>
+<li><strong>Flame Lash / Power Lash:</strong> Added green Off Balance and red immunity timers, with Power Lash charges and Golden Loop.</li>
+<li><strong>Appearance:</strong> Added a Gapless bright core Overload ring and inside/outside Potion count positions.</li>
+<li><strong>HUD behavior:</strong> Buff/debuff grids now use independent switches. Improved native Action Bar hiding, inactive-bar appearance and 60-second effect handling.</li>
+<li><strong>Skill tracking:</strong> Improved Ulfsild's Contingency, Traveling Knife, Bolt Escape, taunt counts, icon flicker and Off Balance.</li>
+<li><strong>Sets &amp; settings:</strong> Improved Z'en counting, localized set detection, Spectre's Eye and Hex Siphon reload tracking, reset behavior and grid direction.</li>
+<li><strong>Performance:</strong> Reduced target effect scans and Synergy, cast, dodge and taunt processing.</li>
+</ul>
+
+<h2 id="v1-0-2">v1.0.2</h2>
+<ul>
+<li><strong>HUD options:</strong> Added Classic, Large, Left and Double active-bar arrows, class Ultimate-generation cooldown font size and movable Leave Now warning.</li>
+<li><strong>Powerful Assault:</strong> Added a group coverage counter with the earliest expiry timer.</li>
+<li><strong>Improvements:</strong> General performance and bug fixes.</li>
+</ul>
+
+<h2 id="v1-0-1">v1.0.1</h2>
+<ul>
+<li><strong>Action Bar &amp; HUD:</strong> Fixed Werewolf keybinds, Synergy positioning, skill dimming, duration fills, incorrect GCD timers, empty Potion glow and resource alignment; increased default Ultimate duration font size to 24.</li>
+<li><strong>Werewolf:</strong> Improved Blood Hunger, Bloody Gnash and Ferocious Roar tracking, redesigned Rampage Fury/Ultimate rings and added Skill Tracking support.</li>
+<li><strong>Skill tracking:</strong> Improved Grim Focus morphs, Crystal Fragments, Crystal Weapon, Bound Armaments, Haunting Curse phase indicators, Daedric Mines, Conjured Ward, Runeblade, Off Balance and Siphoning Attacks.</li>
+<li><strong>Set tracking:</strong> Corrected Roar of Alkosh's 10-second timer and icon; removed its incorrect cooldown and unnecessary CD labels.</li>
+</ul>
+
+<h2 id="v1-0-0">v1.0.0</h2>
+<ul>
+<li>Initial public release of <strong>Zera UI</strong> for The Elder Scrolls Online (action bar timers, stacks, cast bar, buff/debuff grids, Off Balance tracker, resource bars, set cooldown tracking, synergy alert, Skill Tracking Studio, and Edit Mode).</li>
+</ul>
+
+<h2 id="dependency">Required dependency</h2>
+<p><strong><a href="https://www.esoui.com/downloads/info7-LibAddonMenu-2.0.html">LibAddonMenu-2.0</a></strong> (revision 43 or later).</p>
+</article></div></main>
+<footer class="footer">ZERA UI · v1.2.16 · Free & voluntary · Zerakthion <a href="mailto:selmanvural@outlook.com">Contact</a><a href="#top">Back to top</a></footer><script src="assets/downloads.js" defer></script></body></html>
