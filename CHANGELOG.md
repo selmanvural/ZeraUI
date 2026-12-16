@@ -6,8 +6,14 @@
 
 ## v1.2.16
 
-- **Duration fill:** Fixed Ulfsild's Contingency (including Bloody Contingency) and Fetcher Infection not showing the green timer fill during their active countdown after triggering. The fill remains hidden while the ready/armed glow is active.
+- **Duration fill:** Fixed Ulfsild's Contingency (including Bloody Contingency) and Fetcher Infection not showing the green timer fill during their active countdown after triggering (while keeping it hidden during the ready/armed glow), and kept active duration fills visible when skills temporarily darken while sprinting, looking away, or low on resources.
 - **Mist Form & Bolt Escape:** Fixed Blood Mist stopping after its 4-second Fatigue debuff instead of tracking the full 20-second duration, and added 4-second Fatigue timer tracking for Mist Form, Elusive Mist and Bolt Escape morphs alongside their stack counts.
+- **Weapon & bar availability:** Replaced manual weapon-line and elemental-variant tables with ESO's native `CanAbilityBeUsedFromHotbar` check across active and inactive bars (including Scribing skills and Werewolf abilities slotted on non-werewolf bars, which now properly darken and no longer play the press animation), refreshed only on slot or equipment changes.
+- **Destruction Staff icons:** Fixed inactive-bar Destruction Staff skills and ultimates reverting to generic icons when switching to another weapon (e.g., Dual Wield on front bar with an Inferno Staff on back bar), preserving elemental icons and active Skill Styles across bar swaps and staff changes without affecting class proc morphs.
+- **Sul-Xan's Torment:** Added a dedicated horizontal soul-lifetime bar directly under the icon while keeping the main icon focused solely on the 30-second buff.
+- **Localized target & duration matching:** Switched target-type classification and tooltip second-unit matching to prefer ESO's native `GetString(SI_...)` client constants while keeping fallback and collision guards intact.
+- **Attribute bar text:** Fixed resource numbers shifting downward and losing vertical alignment on Default and Custom flat attribute bars as font size or face changed; labels now use ESO's native single-line auto-sizing centered directly on the bar, and the 10–28 text size slider is no longer silently capped at 19 pt (while still auto-shrinking to fit narrow bars).
+- **Quickslot & Ultimate meters:** Rebuilt the circular meter ring and fill textures with smoother anti-aliased bevels, a crisp thin black outer border, and a clean pure-black semi-transparent unfilled track, and refined default Quickslot, Ultimate, secondary Ultimate, hotkey and active-bar arrow positioning.
 
 ## v1.2.15
 

@@ -6,8 +6,14 @@
 
 ## v1.2.16
 
-- **Süre dolgusu:** Ulfsild's Contingency (Bloody Contingency dahil) ve Fetcher Infection yeteneklerinin tetiklendikten sonraki aktif geri sayım sırasında yeşil süre dolgusunu göstermemesi düzeltildi. Hazır/kurulu parlama aktifken dolgu gizli kalmaya devam eder.
+- **Süre dolgusu:** Ulfsild's Contingency (Bloody Contingency dahil) ve Fetcher Infection yeteneklerinin tetiklendikten sonraki aktif geri sayım sırasında yeşil süre dolgusunu göstermemesi düzeltildi (hazır/kurulu parlama aktifken gizli kalır); ayrıca sprint atarken, hedef dışına bakarken veya kaynak azaldığında yetenek ikonu kararsa bile devam eden yeşil süre dolgusunun kaybolmaması sağlandı.
 - **Mist Form ve Bolt Escape:** Blood Mist'in 4 saniyelik Fatigue debuff'ı bitince kalan 20 saniyelik süreyi göstermemesi düzeltildi; Mist Form, Elusive Mist ve Bolt Escape morph'ları için stack sayılarıyla birlikte 4 saniyelik geri sayım takibi eklendi.
+- **Silah ve bar uyumu kontrolü:** Elle tutulan silah hattı ve elemental varyant tabloları, ESO'nun yerleşik `CanAbilityBeUsedFromHotbar` kontrolüyle değiştirildi; ön ve arka bar (Scribing yetenekleri ile normal barlara konulan Werewolf yetenekleri dahil — artık doğru şekilde kararır ve basma animasyonu oynatmaz) yalnızca slot veya ekipman değiştiğinde güncellenir.
+- **Destruction Staff ikonları:** Başka bir silaha geçildiğinde (ör. arka barda Inferno Staff varken ön barda Dual Wield'a geçince) pasif bardaki Destruction Staff yetenek ve ulti ikonlarının genel ikona dönmesi düzeltildi; elemental ikonlar ve aktif Skill Style'lar sınıf proc dönüşümlerini etkilemeden korunur.
+- **Sul-Xan's Torment:** Ana ikon yalnızca 30 saniyelik buff'a odaklanacak şekilde, ruh süresi için ikonun hemen altına özel yatay bir süre çubuğu eklendi.
+- **Yerel hedef ve süre eşleştirme:** Hedef tipi sınıflandırması ve tooltip saniye ayrıştırması, güvenli yedekler ve çakışma korumaları korunarak ESO'nun yerleşik `GetString(SI_...)` dil sabitlerini öncelikli kullanacak şekilde güncellendi.
+- **Kaynak çubuğu yazıları:** Varsayılan ve Özel düz kaynak çubuklarında yazı boyutu veya yazı tipi değiştikçe rakamların aşağı kayması ve dikey hizasını kaybetmesi düzeltildi; etiketler artık ESO'nun yerleşik tek satır otomatik boyutlandırmasıyla çubuğun tam ortasına hizalanıyor ve 10–28 yazı boyutu kaydırıcısı artık 19 pt'de gizlice sınırlanmıyor (dar çubuklarda yatay sığdırma korunur).
+- **İksir ve Ulti sayaçları:** Dairesel sayaç halka ve dolgu dokuları daha pürüzsüz kenar yumuşatma, ince saf siyah dış çerçeve ve çizgisiz yarı saydam saf siyah boş kanalla yenilendi; varsayılan İksir, Ulti, ikincil Ulti, kısayol tuşu ve aktif bar oku konumlandırmaları iyileştirildi.
 
 ## v1.2.15
 
